@@ -1,0 +1,20 @@
+name: 버그 신고
+description: 화면이 깨지거나 버튼이 안 될 때 신고해요
+title: "[버그] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: screen
+    attributes:
+      label: 화면
+      options: [로그인, 메인, 메이트 찾기, 식당, 마이, 공통]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 무슨 문제인가요
+      description: 어떻게 하면 생기는지 적고, 화면 캡처도 끌어다 놓아 주세요
+      placeholder: "예: 식당 페이지에서 [식당 선택]을 눌러도 메이트 찾기로 안 넘어가요"
+    validations:
+      required: true
