@@ -1,0 +1,19 @@
+name: 작업 등록
+description: 내가 할 일을 등록해요
+title: "[화면] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: screen
+    attributes:
+      label: 화면
+      options: [로그인, 메인, 메이트 찾기, 식당, 마이, 공통]
+    validations:
+      required: true
+  - type: textarea
+    id: todo
+    attributes:
+      label: 할 일
+      placeholder: "- 장소·시간·메뉴 필터 만들기"
+    validations:
+      required: true

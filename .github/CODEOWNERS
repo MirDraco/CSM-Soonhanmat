@@ -1,0 +1,39 @@
+# 파일별 담당자: PR이 아래 파일을 바꾸면 그 담당자에게 리뷰 요청이 자동으로 가요.
+# 아래에 있는 줄일수록 우선해요.
+
+# 기본: 따로 정하지 않은 모든 파일은 통합 담당(박민찬)
+*                       @MirDraco
+
+# 0 로그인 · 1 메인 (박민찬)
+/index.html             @MirDraco
+/main.html              @MirDraco
+/css/login.css          @MirDraco
+/css/main.css           @MirDraco
+/js/login.js            @MirDraco
+/js/main.js             @MirDraco
+/images/login/          @MirDraco
+/images/main/           @MirDraco
+
+# 2 메이트 찾기 (양한세)
+/mate.html              @didgkstp
+/css/mate.css           @didgkstp
+/js/mate.js             @didgkstp
+/images/mate/           @didgkstp
+
+# 3 식당 페이지 (정에디)
+/restaurant.html        @rehma1970
+/css/restaurant.css     @rehma1970
+/js/restaurant.js       @rehma1970
+/images/restaurant/     @rehma1970
+
+# 4 마이 페이지 (이준모)
+/mypage.html            @eddie0310
+/css/mypage.css         @eddie0310
+/js/mypage.js           @eddie0310
+/images/mypage/         @eddie0310
+
+# 공통 파일: 통합 담당(박민찬), 공통 스타일은 스타일 담당(양한세)도 함께
+/css/common.css         @MirDraco @didgkstp
+/js/data.js             @MirDraco
+/js/common.js           @MirDraco
+/.github/               @MirDraco
