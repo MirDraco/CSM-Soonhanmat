@@ -1,27 +1,16 @@
-/* login.css — 0 로그인 화면 전용 (담당: 박민찬) */
+/* login.css — 0 로그인 화면 전용 (담당: 박민찬) / 디자인: DESIGN.md */
 
-/* 화면 가운데에 로고와 입력칸을 모아요 */
+/* 로그인 화면에는 하단 탭이 없어서 아래 여백을 줄이고, 로고와 입력칸을 화면 가운데에 모아요 */
 .login {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 32px;
+  padding-bottom: var(--space);
 }
 
 .login-header { text-align: center; }
-
-.login-header .logo {
-  font-size: 40px;
-  font-weight: 800;
-  color: var(--color-primary);
-  letter-spacing: -1px;
-}
-
-.login-header .slogan {
-  margin-top: 6px;
-  color: var(--color-text-sub);
-}
+.login-header .slogan { margin-top: 6px; }
 
 .login-form input { margin-bottom: var(--space); }
-
 .login-form .btn { margin-top: 8px; }

@@ -1,56 +1,32 @@
-/* main.css — 1 메인 화면 전용 (담당: 박민찬) */
+/* main.css — 1 메인 화면 전용 (담당: 박민찬) / 디자인: DESIGN.md */
 
-.app > * + * { margin-top: 24px; }
+.app > * + * { margin-top: 20px; }
 
-/* 위쪽 인사 영역 */
-.main-header {
-  padding: 24px var(--space);
-  border-radius: var(--radius);
-  background: var(--color-primary);
-  color: #fff;
-}
+/* 맨 위 로고 줄 */
+.main-header { padding: 4px 0; }
 
-.main-header .logo {
-  font-size: 18px;
-  font-weight: 800;
-  opacity: 0.85;
-}
+/* 인사 */
+.greeting .caption { margin-top: 6px; }
 
-.main-header .greeting {
-  margin-top: 8px;
-  font-size: var(--font-size-title);
+/* 서비스 소개 */
+.intro .caption { margin-top: 4px; }
+
+/* "무엇을 할까요?" */
+.section-title {
+  font-size: var(--font-size-h2);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.4;
 }
-
-/* 소제목 */
-.intro h2,
-.menu h2 {
-  margin-bottom: 8px;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.intro p { color: var(--color-text-sub); }
 
 /* 메뉴 카드: 누르면 각 화면으로 이동 */
 .menu-card {
   position: relative;
   display: block;
   margin-top: 10px;
-  padding-right: 40px;
+  padding-right: 44px;
 }
 
-.menu-card h3 {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.menu-card p {
-  margin-top: 2px;
-  font-size: var(--font-size-small);
-  color: var(--color-text-sub);
-}
+.menu-card .caption { margin-top: 2px; }
 
 /* 오른쪽 화살표 */
 .menu-card::after {
