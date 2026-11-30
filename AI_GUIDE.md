@@ -11,7 +11,8 @@
 
 ## 기술 규칙 (반드시)
 - HTML + CSS + 순수 JavaScript만 쓴다.
-- 쓰지 않는 것: React·Vue 같은 프레임워크, 빌드 도구, `<script type="module">`, `import`/`export`, `fetch()`, 인터넷 주소에서 불러오는 라이브러리·폰트(CDN).
+- 쓰지 않는 것: React·Vue 같은 프레임워크, 빌드 도구, `<script type="module">`, `import`/`export`, `fetch()`, 인터넷 주소에서 불러오는 라이브러리(CDN).
+  - 예외: 글꼴 Pretendard만 `css/common.css`에서 인터넷으로 불러온다. 인터넷이 없으면 기기 기본 글꼴로 보인다.
   - 이유: 파일을 더블클릭(file://)으로 열면 모듈과 fetch가 막힌다.
 - 스크립트는 일반 `<script src="js/파일.js"></script>`로, `data.js` → `common.js` → 화면 js 순서로 넣는다.
 - 화면 사이에 값을 넘길 때는 URL 쿼리(`mate.html?restaurant=3`)를 쓴다. localStorage에 기대지 않는다.
@@ -41,8 +42,8 @@
 | 3 | 식당 | 필터, 식당 목록(대표 메뉴·가격·위치), 상세 정보 | [식당 선택] → mate.html?restaurant=식당id (장소가 채워진 채로), [메인으로] → main.html |
 | 4 | 마이 | 프로필(사진 수정), 선호 음식·공강 시간, 매칭 신청 내역 | [메이트 찾기] → mate.html, [로그아웃] → index.html, [메인으로] → main.html |
 
-- 로그인을 뺀 모든 화면 아래에 하단 탭(메인 / 메이트 / 식당 / 마이)이 있다. `common.js`가 그린다.
-- 식당에는 평점·후기를 넣지 않는다.
+- 로그인을 뺀 모든 화면 아래에 하단 탭(메인 / 메이트 찾기 / 식당 / 마이)이 있다. `common.js`가 그린다.
+- 식당에는 별점·평점·후기를 넣지 않는다.
 
 ## 가짜 데이터 (js/data.js, 전역 변수)
 ```js
@@ -53,11 +54,12 @@ const restaurants = [ // 식당 8곳
   { id: 1, name: "크앙분식", menu: "스팸마요덮밥", price: 0, location: "향설 2 식당", walk: 0 },
 ];
 const matches = [ // 매칭 신청 내역 3개
-  { id: 1, studentId: 1, date: "12/2(화)", time: "12:10", restaurantId: 1, status: "신청됨" },
+  { id: 1, studentId: 1, date: "12/2(화)", time: "12:10", restaurantId: 1, status: "신청됨" }, // status: "신청됨" | "매칭 완료" | "취소"
 ];
 const me = { nick: "김순대", grade: 2, note: "복학", free: [{ day: "화", start: "12:00", end: "13:30" }, { day: "목", start: "12:00", end: "13:30" }], food: "한식", photo: "" };
 ```
 - 형식(키 이름)은 바꾸지 말고 이 이름 그대로 읽어서 쓴다. 값이 0이거나 빈 칸이면 아직 정해지지 않은 것.
 
 ## 디자인
-- 메인 컬러는 파랑 계열. 정확한 색·글꼴·버튼 모양은 `css/common.css`의 CSS 변수를 그대로 쓴다 (예: `var(--color-primary)`). 화면 파일에 색 값을 직접 쓰지 않는다.
+- 색·글꼴·버튼·하단 탭 모양은 **`DESIGN.md`**를 따른다. AI에게는 이 파일과 `DESIGN.md`를 같이 붙여 넣는다.
+- 색·글꼴·모양은 `css/common.css`의 CSS 변수로 쓰고 (예: `var(--color-primary)`), 화면 파일에 색 값(#...)을 직접 쓰지 않는다.
