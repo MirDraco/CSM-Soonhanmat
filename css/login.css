@@ -1,0 +1,27 @@
+/* login.css — 0 로그인 화면 전용 (담당: 박민찬) */
+
+/* 화면 가운데에 로고와 입력칸을 모아요 */
+.login {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+}
+
+.login-header { text-align: center; }
+
+.login-header .logo {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -1px;
+}
+
+.login-header .slogan {
+  margin-top: 6px;
+  color: var(--color-text-sub);
+}
+
+.login-form input { margin-bottom: var(--space); }
+
+.login-form .btn { margin-top: 8px; }

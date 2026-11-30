@@ -1,0 +1,115 @@
+/* =========================================================
+   common.css — 모든 화면이 같이 쓰는 색·글꼴·버튼
+   값은 스타일 담당(양한세)이 정해요. 지금 값은 임시값이에요.
+   화면 CSS에는 색을 직접 쓰지 말고 var(--이름)으로 써 주세요.
+   ========================================================= */
+
+:root {
+  /* 색 (임시: 파랑 계열) */
+  --color-primary: #2f6fed;        /* 메인 버튼, 강조 */
+  --color-primary-dark: #1f56c4;   /* 눌렀을 때 */
+  --color-primary-light: #e8f0fe;  /* 연한 강조 배경 */
+  --color-text: #1f2937;           /* 본문 글자 */
+  --color-text-sub: #6b7280;       /* 보조 글자 */
+  --color-bg: #f5f7fb;             /* 화면 배경 */
+  --color-surface: #ffffff;        /* 카드 배경 */
+  --color-border: #e5e7eb;         /* 테두리 */
+
+  /* 글꼴 (인터넷 폰트 없이 기기 기본 한글 글꼴) */
+  --font-base: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-size-title: 22px;
+  --font-size-body: 15px;
+  --font-size-small: 13px;
+
+  /* 모양 */
+  --radius: 14px;          /* 카드 모서리 */
+  --radius-button: 10px;   /* 버튼·입력칸 모서리 */
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --space: 16px;           /* 기본 여백 */
+}
+
+/* ---------- 기본 ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+/* 휴대폰 너비로 가운데 정렬 (PC에서 열어도 폰처럼 보이게) */
+.app {
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space);
+}
+
+/* ---------- 카드 ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+/* ---------- 버튼 ---------- */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn-primary:active { background: var(--color-primary-dark); }
+
+.btn-secondary {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+/* ---------- 입력칸 ---------- */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-sub);
+}
+
+input[type="text"],
+input[type="password"] {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}

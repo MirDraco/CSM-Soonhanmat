@@ -1,0 +1,66 @@
+/* main.css — 1 메인 화면 전용 (담당: 박민찬) */
+
+.app > * + * { margin-top: 24px; }
+
+/* 위쪽 인사 영역 */
+.main-header {
+  padding: 24px var(--space);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.main-header .logo {
+  font-size: 18px;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+.main-header .greeting {
+  margin-top: 8px;
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* 소제목 */
+.intro h2,
+.menu h2 {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.intro p { color: var(--color-text-sub); }
+
+/* 메뉴 카드: 누르면 각 화면으로 이동 */
+.menu-card {
+  position: relative;
+  display: block;
+  margin-top: 10px;
+  padding-right: 40px;
+}
+
+.menu-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.menu-card p {
+  margin-top: 2px;
+  font-size: var(--font-size-small);
+  color: var(--color-text-sub);
+}
+
+/* 오른쪽 화살표 */
+.menu-card::after {
+  content: "›";
+  position: absolute;
+  top: 50%;
+  right: var(--space);
+  transform: translateY(-50%);
+  font-size: 24px;
+  color: var(--color-primary);
+}
+
+.menu-card:active { background: var(--color-primary-light); }
