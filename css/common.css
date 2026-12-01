@@ -7,6 +7,10 @@
 /* 글꼴 Pretendard: 인터넷에서 불러와요. 인터넷이 없으면 기기 기본 글꼴로 보여요. */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 
+/* 아이콘 Font Awesome (무료판): 인터넷에서 불러와요.
+   쓰는 법: <i class="fa-solid fa-moon" aria-hidden="true"></i>  (아이콘 이름은 fontawesome.com 에서 검색) */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css");
+
 :root {
   /* ----- 색 (라이트 모드) ----- */
   --color-primary: #005BAC;        /* 순천향 블루: 주요 버튼, 활성 탭, 핵심 강조 */
@@ -48,22 +52,20 @@
   --tabbar-height: 64px;
 }
 
-/* ----- 다크 모드: 기기 설정이 다크면 자동으로 바뀌어요 ----- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-primary: #3B82F6;
-    --color-primary-dark: #2563EB;
-    --color-primary-light: #1E293B;
-    --color-accent: #FB923C;
-    --color-text: #F9FAFB;
-    --color-text-sub: #9CA3AF;
-    --color-bg: #111827;
-    --color-surface: #1F2937;
-    --color-border: #374151;
-    /* DESIGN.md에 다크 값이 없는 항목은 어두운 배경에 맞춰 임시로 정함 */
-    --color-neutral-bg: #374151;
-    --color-neutral-text: #E5E7EB;
-  }
+/* ----- 다크 모드: 기본은 라이트, 오른쪽 위 버튼(common.js)을 누르면 <html data-theme="dark">로 바뀌어요 ----- */
+:root[data-theme="dark"] {
+  --color-primary: #3B82F6;
+  --color-primary-dark: #2563EB;
+  --color-primary-light: #1E293B;
+  --color-accent: #FB923C;
+  --color-text: #F9FAFB;
+  --color-text-sub: #9CA3AF;
+  --color-bg: #111827;
+  --color-surface: #1F2937;
+  --color-border: #374151;
+  /* DESIGN.md에 다크 값이 없는 항목은 어두운 배경에 맞춰 임시로 정함 */
+  --color-neutral-bg: #374151;
+  --color-neutral-text: #E5E7EB;
 }
 
 /* ---------- 기본 ---------- */
@@ -265,4 +267,22 @@ input[type="password"]:focus {
   height: 3px;
   border-radius: 0 0 3px 3px;
   background: var(--color-primary);
+}
+
+/* ---------- 라이트/다크 전환 버튼 (common.js가 모든 화면 오른쪽 위에 그려요) ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 12px;
+  right: max(12px, calc(50% - 215px + 12px));  /* 430px 화면 안쪽 오른쪽 위 */
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
 }
