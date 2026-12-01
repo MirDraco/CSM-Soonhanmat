@@ -120,6 +120,11 @@ a { color: inherit; text-decoration: none; }
 }
 .logo .logo-point { color: var(--color-primary); }
 
+/* 로고 심볼(밥그릇) 그림: 양한세 디자인을 받으면 images/common/logo-symbol.svg 로 넣고
+   HTML의 로고 앞에 <img class="logo-symbol" src="images/common/logo-symbol.svg" alt=""> 를 추가해요 */
+.logo { display: inline-flex; align-items: center; }
+.logo-symbol { width: 1.1em; height: 1.1em; margin-right: 6px; }
+
 /* ---------- 카드 ---------- */
 .card {
   background: var(--color-surface);
