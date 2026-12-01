@@ -34,6 +34,7 @@
 
 # 공통 파일: 통합 담당(박민찬), 공통 스타일은 스타일 담당(양한세)도 함께
 /css/common.css         @MirDraco @didgkstp
+/DESIGN.md              @didgkstp @MirDraco
 /js/data.js             @MirDraco
 /js/common.js           @MirDraco
 /.github/               @MirDraco

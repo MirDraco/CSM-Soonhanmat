@@ -87,3 +87,4 @@ images/화면이름/     각 화면 사진
 
 - 작업 방법·브랜치·커밋 규칙: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - AI에게 맨 먼저 붙여 넣을 규칙: [`AI_GUIDE.md`](AI_GUIDE.md)
+- 공통 디자인 규칙 (색·글꼴·버튼): [`DESIGN.md`](DESIGN.md)
