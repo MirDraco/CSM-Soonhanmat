@@ -9,48 +9,94 @@
 </head>
 <body data-page="main">
   <!-- 1 메인 (담당: 박민찬) -->
-  <main class="app">
+  <main class="app main-page">
 
+    <!-- 상단 로고 줄 (오른쪽 위 다크모드 버튼과 겹치지 않게 여백 확보) -->
     <header class="main-header">
       <!-- 로고 심볼이 오면 "순" 앞에 <img class="logo-symbol" src="images/common/logo-symbol.svg" alt=""> 추가 -->
       <p class="logo"><span class="logo-point">순</span>한맛</p>
     </header>
 
-    <!-- 인사 -->
+    <!-- 인사 + 내 공강 요약 -->
     <section class="greeting">
       <h1 class="page-title">김순대님, 오늘 공강에<br>같이 밥 먹을까요?</h1>
-      <p class="caption">내 공강: 화·목 12:00~13:30</p>
+      <div class="my-summary">
+        <span class="summary-pill">
+          <i class="fa-regular fa-clock" aria-hidden="true"></i>
+          화·목 12:00~13:30
+        </span>
+        <span class="summary-pill summary-pill-food">
+          <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+          한식 선호
+        </span>
+      </div>
+    </section>
+
+    <!-- 1화면 1핵심 행동: 가장 중요한 주요 버튼(.btn-primary) 1개 -->
+    <section class="hero card">
+      <div class="hero-top">
+        <span class="badge badge-requested">지금 공강 매칭</span>
+      </div>
+      <h2 class="card-title">공강이 겹치는 메이트를 바로 찾아보세요</h2>
+      <p class="caption">같은 시간대 학우의 공강 시간과 선호 음식을 보고 편하게 신청할 수 있어요.</p>
+      <a class="btn btn-primary" href="mate.html">
+        메이트 찾으러 가기
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- 주요 메뉴 안내 (카드당 정보 2줄로 낮은 밀도 유지) -->
+    <section class="menu">
+      <h2 class="section-title">무엇을 할까요?</h2>
+
+      <div class="menu-list">
+        <a class="menu-card card" href="mate.html">
+          <span class="menu-icon menu-icon-primary" aria-hidden="true">
+            <i class="fa-solid fa-user-group"></i>
+          </span>
+          <div class="menu-body">
+            <h3 class="card-title">메이트 찾기</h3>
+            <p class="caption">공강 시간·선호 음식이 맞는 학우 찾기</p>
+          </div>
+          <i class="fa-solid fa-chevron-right menu-arrow" aria-hidden="true"></i>
+        </a>
+
+        <a class="menu-card card" href="restaurant.html">
+          <span class="menu-icon menu-icon-accent" aria-hidden="true">
+            <i class="fa-solid fa-utensils"></i>
+          </span>
+          <div class="menu-body">
+            <h3 class="card-title">식당 보기</h3>
+            <p class="caption">학교 근처 식당의 대표 메뉴·가격·위치</p>
+          </div>
+          <i class="fa-solid fa-chevron-right menu-arrow" aria-hidden="true"></i>
+        </a>
+
+        <a class="menu-card card" href="mypage.html">
+          <span class="menu-icon menu-icon-neutral" aria-hidden="true">
+            <i class="fa-solid fa-user"></i>
+          </span>
+          <div class="menu-body">
+            <h3 class="card-title">마이 페이지</h3>
+            <p class="caption">내 프로필과 매칭 신청 내역 확인</p>
+          </div>
+          <i class="fa-solid fa-chevron-right menu-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
     </section>
 
     <!-- 서비스 소개 -->
     <section class="intro card">
-      <h2 class="card-title">순한맛은 이런 서비스예요</h2>
-      <p class="caption">공강 시간이 겹치는 같은 학교 학생과 밥 먹을 사람을 찾고, 학교 근처 식당을 함께 고를 수 있어요.</p>
-    </section>
-
-    <!-- 주요 메뉴 안내 -->
-    <section class="menu">
-      <h2 class="section-title">무엇을 할까요?</h2>
-
-      <a class="menu-card card" href="mate.html">
-        <h3 class="card-title">메이트 찾기</h3>
-        <p class="caption">공강 시간과 좋아하는 음식이 맞는 학생 찾기</p>
-      </a>
-
-      <a class="menu-card card" href="restaurant.html">
-        <h3 class="card-title">식당 보기</h3>
-        <p class="caption">학교 근처 식당의 대표 메뉴·가격·위치</p>
-      </a>
-
-      <a class="menu-card card" href="mypage.html">
-        <h3 class="card-title">마이 페이지</h3>
-        <p class="caption">내 프로필과 매칭 신청 내역</p>
-      </a>
+      <div class="intro-header">
+        <i class="fa-regular fa-compass" aria-hidden="true"></i>
+        <h2 class="card-title">순한맛은 이런 서비스예요</h2>
+      </div>
+      <p class="caption">혼자 밥 먹기 어색한 공강 시간에 같은 학교 학생과 부담 없이 식사 메이트를 찾고, 학교 근처 식당까지 함께 고를 수 있어요.</p>
     </section>
 
   </main>
 
-  <!-- 하단 탭: 나중에 common.js가 그려요 -->
+  <!-- 하단 탭과 라이트/다크 전환 버튼은 common.js가 그려요 -->
   <script src="js/common.js"></script>
 </body>
 </html>

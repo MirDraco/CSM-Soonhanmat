@@ -54,6 +54,41 @@ function renderThemeToggle() {
   document.body.appendChild(button);
 }
 
+// ---------- 하단 탭 (로그인 화면을 뺀 모든 화면에 그려요) ----------
+const TAB_ITEMS = [
+  { page: "main", href: "main.html", label: "메인", icon: "fa-solid fa-house" },
+  { page: "mate", href: "mate.html", label: "메이트 찾기", icon: "fa-solid fa-user-group" },
+  { page: "restaurant", href: "restaurant.html", label: "식당", icon: "fa-solid fa-utensils" },
+  { page: "mypage", href: "mypage.html", label: "마이", icon: "fa-solid fa-user" }
+];
+
+function renderTabbar() {
+  const currentPage = document.body.dataset.page;
+  if (!currentPage || currentPage === "login") return;
+
+  const nav = document.createElement("nav");
+  nav.className = "tabbar";
+  nav.setAttribute("aria-label", "하단 메뉴");
+
+  TAB_ITEMS.forEach(function (item) {
+    const link = document.createElement("a");
+    link.href = item.href;
+    if (item.page === currentPage) {
+      link.className = "active";
+      link.setAttribute("aria-current", "page");
+    }
+    link.innerHTML =
+      '<i class="' + item.icon + '" aria-hidden="true"></i>' +
+      '<span>' + item.label + '</span>';
+    nav.appendChild(link);
+  });
+
+  document.body.appendChild(nav);
+}
+
 // 화면이 그려지기 전에 저장된 모드를 먼저 적용해요.
 applyTheme(getSavedTheme());
-document.addEventListener("DOMContentLoaded", renderThemeToggle);
+document.addEventListener("DOMContentLoaded", function () {
+  renderThemeToggle();
+  renderTabbar();
+});

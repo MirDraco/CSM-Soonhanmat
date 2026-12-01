@@ -12,21 +12,40 @@
   <main class="app login">
 
     <header class="login-header">
-      <!-- 로고 심볼이 오면 "순" 앞에 <img class="logo-symbol" src="images/common/logo-symbol.svg" alt=""> 추가 -->
-      <h1 class="logo"><span class="logo-point">순</span>한맛</h1>
-      <p class="slogan caption">공강 시간, 같이 밥 먹을 사람 찾기</p>
+      <div class="login-brand">
+        <!-- 로고 심볼이 오면 "순" 앞에 <img class="logo-symbol" src="images/common/logo-symbol.svg" alt=""> 추가 -->
+        <p class="logo"><span class="logo-point">순</span>한맛</p>
+        <span class="login-badge">
+          <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+          공강 혼밥 메이트
+        </span>
+      </div>
+      <h1 class="page-title login-headline">공강 시간에 같이 밥 먹을<br>학교 친구를 찾아볼까요?</h1>
+      <p class="caption login-sub">같은 시간대 공강인 학우와 편하게 한 끼를 함께할 수 있어요.</p>
     </header>
 
     <form class="login-form card" action="main.html">
-      <label for="user-id">아이디</label>
-      <input id="user-id" type="text" placeholder="학번 또는 아이디">
+      <div class="field">
+        <label for="user-id">아이디</label>
+        <input id="user-id" type="text" placeholder="학번 또는 아이디를 입력해 주세요" autocomplete="username">
+      </div>
 
-      <label for="user-pw">비밀번호</label>
-      <input id="user-pw" type="password" placeholder="비밀번호">
+      <div class="field">
+        <label for="user-pw">비밀번호</label>
+        <input id="user-pw" type="password" placeholder="비밀번호를 입력해 주세요" autocomplete="current-password">
+      </div>
 
       <!-- 실제 인증 없이 바로 main.html로 이동 -->
-      <button class="btn btn-primary" type="submit">로그인</button>
+      <button class="btn btn-primary" type="submit">
+        로그인하고 시작하기
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </button>
     </form>
+
+    <p class="login-notice caption">
+      <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+      프로토타입이라 입력 없이 눌러도 바로 둘러볼 수 있어요.
+    </p>
 
   </main>
   <script src="js/common.js"></script>

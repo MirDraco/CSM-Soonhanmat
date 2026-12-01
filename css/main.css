@@ -1,42 +1,150 @@
 /* main.css — 1 메인 화면 전용 (담당: 박민찬) / 디자인: DESIGN.md */
 
-.app > * + * { margin-top: 20px; }
+/* 섹션 간 24px 간격 (8px 그리드) */
+.main-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+}
 
-/* 맨 위 로고 줄 */
-.main-header { padding: 4px 0; }
+/* 맨 위 로고 줄: 오른쪽 위 다크모드 버튼(44px) 자리 확보 */
+.main-header {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding-right: 52px;
+}
 
-/* 인사 */
-.greeting .caption { margin-top: 6px; }
+/* 인사 + 내 공강 요약 */
+.greeting {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
-/* 서비스 소개 */
-.intro .caption { margin-top: 4px; }
+.my-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
-/* "무엇을 할까요?" */
+.summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-sub);
+  font-size: var(--font-size-caption);
+  font-weight: 500;
+}
+
+.summary-pill i { color: var(--color-primary); }
+.summary-pill-food i { color: var(--color-accent); }
+
+/* 핵심 행동 히어로 카드 (.btn-primary 1개 집중) */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+}
+
+.hero .btn-primary { margin-top: 4px; }
+
+/* 주요 메뉴 섹션 */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card);
+}
+
 .section-title {
   font-size: var(--font-size-h2);
   font-weight: 700;
   line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
-/* 메뉴 카드: 누르면 각 화면으로 이동 */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card);
+}
+
+/* 메뉴 카드: 최소 높이 76px, 왼쪽 아이콘 + 중앙 텍스트 + 오른쪽 화살표 */
 .menu-card {
-  position: relative;
-  display: block;
-  margin-top: 10px;
-  padding-right: 44px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  transition: background-color 0.15s ease, transform 0.12s ease;
 }
 
-.menu-card .caption { margin-top: 2px; }
+.menu-card:active {
+  background: var(--color-primary-light);
+  transform: scale(0.99);
+}
 
-/* 오른쪽 화살표 */
-.menu-card::after {
-  content: "›";
-  position: absolute;
-  top: 50%;
-  right: var(--space);
-  transform: translateY(-50%);
-  font-size: 24px;
+.menu-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: var(--radius-button);
+  font-size: 18px;
+}
+
+.menu-icon-primary {
+  background: var(--color-primary-light);
   color: var(--color-primary);
 }
 
-.menu-card:active { background: var(--color-primary-light); }
+.menu-icon-accent {
+  background: var(--color-neutral-bg);
+  color: var(--color-accent);
+}
+
+.menu-icon-neutral {
+  background: var(--color-neutral-bg);
+  color: var(--color-neutral-text);
+}
+
+.menu-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-body .caption { margin-top: 2px; }
+
+.menu-arrow {
+  flex-shrink: 0;
+  color: var(--color-text-sub);
+  font-size: 14px;
+}
+
+/* 서비스 소개 카드 */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intro-header i {
+  color: var(--color-primary);
+  font-size: 16px;
+}
