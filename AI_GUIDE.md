@@ -12,10 +12,11 @@
 ## 기술 규칙 (반드시)
 - HTML + CSS + 순수 JavaScript만 쓴다.
 - 쓰지 않는 것: React·Vue 같은 프레임워크, 빌드 도구, `<script type="module">`, `import`/`export`, `fetch()`, 인터넷 주소에서 불러오는 라이브러리(CDN).
-  - 예외: 글꼴 Pretendard만 `css/common.css`에서 인터넷으로 불러온다. 인터넷이 없으면 기기 기본 글꼴로 보인다.
+  - 예외: 글꼴 **Pretendard**와 아이콘 **Font Awesome**만 `css/common.css`에서 인터넷으로 불러온다. 화면 파일에 따로 `<link>`를 넣지 않는다. 인터넷이 없으면 기기 기본 글꼴로 보이고 아이콘은 안 보인다.
   - 이유: 파일을 더블클릭(file://)으로 열면 모듈과 fetch가 막힌다.
 - 스크립트는 일반 `<script src="js/파일.js"></script>`로, `data.js` → `common.js` → 화면 js 순서로 넣는다.
 - 화면 사이에 값을 넘길 때는 URL 쿼리(`mate.html?restaurant=3`)를 쓴다. localStorage에 기대지 않는다.
+  - 예외: 라이트/다크 모드 기억은 `common.js`가 localStorage에 저장한다. 저장이 안 되면 라이트로 시작한다.
 - 모바일(휴대폰 화면) 기준으로 만든다. 가로 360~430px에서 보기 좋게.
 
 ## 파일 구조와 담당
