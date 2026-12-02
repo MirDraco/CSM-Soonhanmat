@@ -13,45 +13,74 @@
 
 :root {
   /* ----- 색 (라이트 모드) ----- */
-  --color-primary: #005BAC;        /* 순천향 블루: 주요 버튼, 활성 탭, 핵심 강조 */
-  --color-primary-dark: #004280;   /* 버튼 누름 */
-  --color-primary-light: #EBF4FF;  /* 선택된 필터 칩, 연한 강조 상자 */
-  --color-accent: #FF7A00;         /* 웜 오렌지: 식사 관련 아이콘 */
-  --color-text: #191F28;           /* 제목, 본문, 닉네임, 식당명 */
-  --color-text-sub: #6B7684;       /* 학과·학년, 공강 시간, 가격, 설명 */
-  --color-bg: #F4F6F9;             /* 화면 전체 배경 */
-  --color-surface: #FFFFFF;        /* 카드, 하단 탭 */
-  --color-border: #E5E8EB;         /* 입력칸, 카드 구분선 */
-  --color-on-primary: #FFFFFF;     /* 메인 색 위의 글자 */
+  --color-primary: #005BAC;
+  /* 순천향 블루: 주요 버튼, 활성 탭, 핵심 강조 */
+  --color-primary-dark: #004280;
+  /* 버튼 누름 */
+  --color-primary-light: #EBF4FF;
+  /* 선택된 필터 칩, 연한 강조 상자 */
+  --color-accent: #FF7A00;
+  /* 웜 오렌지: 식사 관련 아이콘 */
+  --color-text: #191F28;
+  /* 제목, 본문, 닉네임, 식당명 */
+  --color-text-sub: #6B7684;
+  /* 학과·학년, 공강 시간, 가격, 설명 */
+  --color-bg: #F4F6F9;
+  /* 화면 전체 배경 */
+  --color-surface: #FFFFFF;
+  /* 카드, 하단 탭 */
+  --color-border: #E5E8EB;
+  /* 입력칸, 카드 구분선 */
+  --color-on-primary: #FFFFFF;
+  /* 메인 색 위의 글자 */
 
   /* 일반 버튼 */
   --color-neutral-bg: #F2F4F6;
   --color-neutral-text: #4E5968;
 
   /* 매칭 상태 배지 */
-  --color-status-requested: #005BAC;    --color-status-requested-bg: #EBF4FF;  /* 신청됨 */
-  --color-status-matched: #10B981;      --color-status-matched-bg: #ECFDF5;    /* 매칭 완료 */
-  --color-status-cancelled: #EF4444;    --color-status-cancelled-bg: #FEF2F2;  /* 취소 */
+  --color-status-requested: #005BAC;
+  --color-status-requested-bg: #EBF4FF;
+  /* 신청됨 */
+  --color-status-matched: #10B981;
+  --color-status-matched-bg: #ECFDF5;
+  /* 매칭 완료 */
+  --color-status-cancelled: #EF4444;
+  --color-status-cancelled-bg: #FEF2F2;
+  /* 취소 */
 
   /* ----- 글꼴 ----- */
   --font-base: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-  --font-size-h1: 20px;       /* 페이지 제목 */
-  --font-size-h2: 17px;       /* 카드 제목 */
-  --font-size-body: 15px;     /* 본문, 버튼 */
-  --font-size-caption: 13px;  /* 보조 정보, 칩 */
-  --font-size-tiny: 11px;     /* 하단 탭 글자 */
-  --font-size-logo: 26px;     /* 글자 로고 */
+  --font-size-h1: 20px;
+  /* 페이지 제목 */
+  --font-size-h2: 17px;
+  /* 카드 제목 */
+  --font-size-body: 15px;
+  /* 본문, 버튼 */
+  --font-size-caption: 13px;
+  /* 보조 정보, 칩 */
+  --font-size-tiny: 11px;
+  /* 하단 탭 글자 */
+  --font-size-logo: 26px;
+  /* 글자 로고 */
 
   /* ----- 모양·간격 (8px 그리드) ----- */
-  --radius-card: 16px;    /* 카드, 모달 */
-  --radius-button: 12px;  /* 버튼, 입력칸 */
-  --radius-pill: 999px;   /* 필터 칩, 상태 배지 */
+  --radius-card: 16px;
+  /* 카드, 모달 */
+  --radius-button: 12px;
+  /* 버튼, 입력칸 */
+  --radius-pill: 999px;
+  /* 필터 칩, 상태 배지 */
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-tabbar: 0 -2px 10px rgba(0, 0, 0, 0.05);
-  --space: 16px;          /* 기본 좌우·카드 안쪽 여백 */
-  --space-section: 24px;  /* 섹션 사이 간격 */
-  --space-card: 12px;     /* 카드 사이 간격 */
-  --touch-min: 44px;      /* Apple HIG 최소 터치 영역 */
+  --space: 16px;
+  /* 기본 좌우·카드 안쪽 여백 */
+  --space-section: 24px;
+  /* 섹션 사이 간격 */
+  --space-card: 12px;
+  /* 카드 사이 간격 */
+  --touch-min: 44px;
+  /* Apple HIG 최소 터치 영역 */
   --tabbar-height: 64px;
 }
 
@@ -88,11 +117,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, p { margin: 0; }
-a { color: inherit; text-decoration: none; }
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
 /* 휴대폰 너비로 가운데 정렬 (PC에서 열어도 폰처럼 보이게) */
 .app {
+  position: relative;
   max-width: 430px;
   min-height: 100vh;
   margin: 0 auto;
@@ -132,11 +171,20 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -0.03em;
   color: var(--color-text);
 }
-.logo .logo-point { color: var(--color-primary); }
 
-/* 로고 심볼(밥그릇) 그림: 양한세 디자인을 받으면 images/common/logo-symbol.svg 로 넣고
-   HTML의 로고 앞에 <img class="logo-symbol" src="images/common/logo-symbol.svg" alt=""> 를 추가해요 */
-.logo-symbol { width: 1.1em; height: 1.1em; margin-right: 6px; }
+.logo .logo-point {
+  color: var(--color-primary);
+}
+
+/* 로고 심볼: HTML의 .logo 안에 <img class="logo-symbol" src="images/soonhanmat-logo.png" alt=""> 로 넣어요 */
+.logo-symbol {
+  width: 1.35em;
+  height: 1.35em;
+  margin-right: 6px;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
 
 /* ---------- 카드 ---------- */
 .card {
@@ -166,7 +214,9 @@ a { color: inherit; text-decoration: none; }
   transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
 }
 
-.btn:active { transform: scale(0.985); }
+.btn:active {
+  transform: scale(0.985);
+}
 
 /* 주요: 화면에서 가장 중요한 동작 1개 */
 .btn-primary {
@@ -174,7 +224,10 @@ a { color: inherit; text-decoration: none; }
   color: var(--color-on-primary);
   font-weight: 700;
 }
-.btn-primary:active { background: var(--color-primary-dark); }
+
+.btn-primary:active {
+  background: var(--color-primary-dark);
+}
 
 /* 보조: 그다음 중요한 동작 */
 .btn-secondary {
@@ -183,7 +236,10 @@ a { color: inherit; text-decoration: none; }
   color: var(--color-primary);
   font-weight: 600;
 }
-.btn-secondary:active { background: var(--color-primary-light); }
+
+.btn-secondary:active {
+  background: var(--color-primary-light);
+}
 
 /* 일반: 메인으로, 로그아웃, 취소 */
 .btn-neutral {
@@ -252,6 +308,7 @@ input[type="password"]:focus {
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
+
 .chip.selected {
   border-color: var(--color-primary);
   background: var(--color-primary-light);
@@ -269,9 +326,21 @@ input[type="password"]:focus {
   font-size: var(--font-size-caption);
   font-weight: 600;
 }
-.badge-requested { color: var(--color-status-requested); background: var(--color-status-requested-bg); }
-.badge-matched   { color: var(--color-status-matched);   background: var(--color-status-matched-bg); }
-.badge-cancelled { color: var(--color-status-cancelled); background: var(--color-status-cancelled-bg); }
+
+.badge-requested {
+  color: var(--color-status-requested);
+  background: var(--color-status-requested-bg);
+}
+
+.badge-matched {
+  color: var(--color-status-matched);
+  background: var(--color-status-matched-bg);
+}
+
+.badge-cancelled {
+  color: var(--color-status-cancelled);
+  background: var(--color-status-cancelled-bg);
+}
 
 /* ---------- 하단 탭 (common.js가 로그인 제외 모든 화면에 그려요) ---------- */
 .tabbar {
@@ -304,13 +373,16 @@ input[type="password"]:focus {
   transition: color 0.15s ease;
 }
 
-.tabbar a i { font-size: 18px; }
+.tabbar a i {
+  font-size: 18px;
+}
 
 /* 지금 화면의 탭: 메인 색 + 위쪽 표시 막대 */
 .tabbar a.active {
   color: var(--color-primary);
   font-weight: 700;
 }
+
 .tabbar a.active::before {
   content: "";
   position: absolute;
@@ -322,11 +394,11 @@ input[type="password"]:focus {
   background: var(--color-primary);
 }
 
-/* ---------- 라이트/다크 전환 버튼 (common.js가 모든 화면 오른쪽 위에 그려요, 44x44px) ---------- */
+/* ---------- 라이트/다크 전환 버튼 (common.js가 화면 오른쪽 위에 그려요, 스크롤 시 페이지와 함께 이동) ---------- */
 .theme-toggle {
-  position: fixed;
-  top: 12px;
-  right: max(16px, calc(50% - 215px + 16px));  /* 430px 화면 안쪽 오른쪽 위 */
+  position: absolute;
+  top: var(--space);
+  right: var(--space);
   z-index: 30;
   display: inline-flex;
   align-items: center;
@@ -341,6 +413,36 @@ input[type="password"]:focus {
   font-size: 17px;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.12s ease;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, transform 0.15s ease;
 }
-.theme-toggle:active { transform: scale(0.94); }
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle i {
+  animation: theme-icon-fade 0.35s ease;
+}
+
+@keyframes theme-icon-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ---------- 라이트/다크 전환 시 화면 전체 부드러운 페이드 (common.js가 클릭 시 잠깐 부여) ---------- */
+:root.theme-transition,
+:root.theme-transition *,
+:root.theme-transition *::before,
+:root.theme-transition *::after {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease !important;
+}

@@ -44,14 +44,24 @@ function renderThemeToggle() {
     button.setAttribute("aria-label", isDark ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기");
   }
 
+  let transitionTimer = null;
+
   button.addEventListener("click", function () {
     const isDark = document.documentElement.dataset.theme === "dark";
+    // 버튼 클릭 시에만 부드러운 페이드 전환을 켜요 (페이지 첫 로딩 깜빡임 방지)
+    document.documentElement.classList.add("theme-transition");
     applyTheme(isDark ? "light" : "dark");
     update();
+
+    clearTimeout(transitionTimer);
+    transitionTimer = setTimeout(function () {
+      document.documentElement.classList.remove("theme-transition");
+    }, 450);
   });
 
   update();
-  document.body.appendChild(button);
+  const container = document.querySelector(".app") || document.body;
+  container.appendChild(button);
 }
 
 // ---------- 하단 탭 (로그인 화면을 뺀 모든 화면에 그려요) ----------
