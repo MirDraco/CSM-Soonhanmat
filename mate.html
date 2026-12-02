@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>메이트 찾기 · 순한맛</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/mate.css">
+</head>
+<body data-page="mate">
+  <!-- 2 메이트 찾기 (담당: 양한세) -->
+  <main class="app mate-page">
+
+    <!-- 상단 바: 메인으로 버튼 + 오른쪽 위 다크모드 버튼 자리 확보 -->
+    <header class="mate-topbar">
+      <a class="btn btn-neutral mate-home-btn" href="main.html">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        메인으로
+      </a>
+    </header>
+
+    <!-- 페이지 제목 -->
+    <section class="mate-intro">
+      <h1 class="page-title">메이트 찾기</h1>
+      <p class="caption">원하는 조건을 고르고 같이 밥 먹을 학우를 찾아보세요.</p>
+    </section>
+
+    <!-- 필터 카드: 식사 종류 / 내 공강 시간 / 장소(선택) -->
+    <section class="filter-card card" aria-label="메이트 조건 필터">
+      <div class="filter-card-header">
+        <h2 class="card-title">
+          <i class="fa-solid fa-sliders filter-title-icon" aria-hidden="true"></i>
+          조건 선택
+        </h2>
+        <button id="btn-reset-filter" class="filter-reset-btn" type="button">
+          <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+          초기화
+        </button>
+      </div>
+
+      <!-- 1. 식사 종류 필터 -->
+      <div class="filter-group">
+        <div class="filter-label-row">
+          <span class="filter-label">
+            <i class="fa-solid fa-utensils filter-icon-accent" aria-hidden="true"></i>
+            식사 종류
+          </span>
+          <span id="my-food-hint" class="caption"></span>
+        </div>
+        <div id="food-chips" class="chip-group" role="group" aria-label="식사 종류 선택">
+          <!-- js/mate.js에서 렌더링 -->
+        </div>
+      </div>
+
+      <hr class="filter-divider">
+
+      <!-- 2. 사용자 공강 시간 필터 -->
+      <div class="filter-group">
+        <div class="filter-label-row">
+          <span class="filter-label">
+            <i class="fa-regular fa-clock filter-icon-primary" aria-hidden="true"></i>
+            내 공강 시간
+          </span>
+          <span id="my-time-hint" class="caption"></span>
+        </div>
+        <div id="time-chips" class="chip-group" role="group" aria-label="공강 시간 선택">
+          <!-- js/mate.js에서 렌더링 -->
+        </div>
+      </div>
+
+      <hr class="filter-divider">
+
+      <!-- 3. 장소 필터 (선택 사항) -->
+      <div class="filter-group">
+        <div class="filter-label-row">
+          <label class="filter-label" for="place-select">
+            <i class="fa-solid fa-location-dot filter-icon-primary" aria-hidden="true"></i>
+            장소
+            <span class="optional-tag">선택</span>
+          </label>
+          <a class="place-browse-link" href="restaurant.html">
+            식당에서 고르기
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- 식당 페이지에서 선택해 넘어온 경우 안내 배너 -->
+        <div id="place-prefill-banner" class="prefill-banner" hidden>
+          <span class="prefill-text">
+            <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+            <span id="place-prefill-name"></span>
+          </span>
+          <button id="btn-clear-place" class="prefill-clear-btn" type="button" aria-label="선택한 장소 지우기">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="select-wrap">
+          <select id="place-select" class="mate-select" aria-label="식사 장소 선택 (필수 아님)">
+            <option value="">상관없어요 (만나서 정할게요)</option>
+          </select>
+          <i class="fa-solid fa-chevron-down select-chevron" aria-hidden="true"></i>
+        </div>
+
+        <div id="custom-place-wrap" class="custom-place-wrap" hidden>
+          <input
+            id="place-custom-input"
+            type="text"
+            placeholder="원하는 장소를 입력해 주세요 (예: 향설 2 식당, 후문)"
+            maxlength="40"
+          >
+        </div>
+        <p class="caption place-helper">장소를 고르지 않아도 바로 매칭할 수 있어요.</p>
+      </div>
+    </section>
+
+    <!-- 필터 결과 학생 목록 -->
+    <section class="mate-results" aria-label="추천 메이트 목록">
+      <div class="results-header">
+        <h2 class="section-title">
+          함께 먹을 메이트
+          <span id="result-count" class="result-count">0명</span>
+        </h2>
+        <span class="caption">카드를 눌러 직접 고를 수 있어요</span>
+      </div>
+
+      <div id="mate-list" class="mate-list" role="radiogroup" aria-label="메이트 선택">
+        <!-- js/mate.js에서 렌더링 -->
+      </div>
+
+      <!-- 결과 없음 상태 -->
+      <div id="mate-empty" class="mate-empty card" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <h3 class="card-title">조건에 맞는 메이트가 아직 없어요</h3>
+        <p class="caption">식사 종류나 공강 시간을 전체로 바꾸면 더 많은 학우를 볼 수 있어요.</p>
+        <button id="btn-empty-reset" class="btn btn-secondary" type="button">
+          필터 초기화하기
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 하단 고정 매칭 하기 영역 (1화면 1핵심 행동 .btn-primary) -->
+  <div class="mate-cta-bar" role="region" aria-label="매칭 실행">
+    <div class="cta-summary">
+      <span id="cta-summary-text" class="caption">조건에 맞는 메이트를 찾아볼게요</span>
+    </div>
+    <button id="btn-match" class="btn btn-primary" type="button">
+      <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+      <span id="btn-match-label">매칭 하기</span>
+    </button>
+  </div>
+
+  <!-- 매칭 확인 / 신청 완료 모달 -->
+  <div id="match-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet card">
+      <!-- 단계 1: 신청 확인 -->
+      <div id="modal-step-confirm" class="modal-step">
+        <div class="modal-header">
+          <span class="badge badge-requested">매칭 신청 확인</span>
+          <button id="btn-modal-close" class="modal-close-btn" type="button" aria-label="닫기">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <h2 id="modal-title" class="page-title modal-title">매칭을 신청할까요?</h2>
+        <p id="modal-subtitle" class="caption">선택한 조건으로 함께 식사할 메이트에게 신청을 보내요.</p>
+
+        <div id="modal-summary-box" class="modal-summary-box">
+          <!-- js/mate.js에서 채움 -->
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-confirm-match" class="btn btn-primary" type="button">
+            네, 매칭 신청할게요
+          </button>
+          <button id="btn-cancel-match" class="btn btn-neutral" type="button">
+            취소
+          </button>
+        </div>
+      </div>
+
+      <!-- 단계 2: 신청 완료 -->
+      <div id="modal-step-done" class="modal-step" hidden>
+        <div class="done-header">
+          <div class="done-icon" aria-hidden="true">
+            <i class="fa-regular fa-circle-check"></i>
+          </div>
+          <span class="badge badge-requested">신청됨</span>
+          <h2 class="page-title modal-title">신청이 완료됐어요!</h2>
+          <p id="done-message" class="caption">마이 페이지에서 신청 내역을 확인할 수 있어요.</p>
+        </div>
+
+        <div id="done-summary-box" class="modal-summary-box">
+          <!-- js/mate.js에서 채움 -->
+        </div>
+
+        <div class="modal-actions">
+          <a id="btn-go-mypage" class="btn btn-primary" href="mypage.html">
+            신청 내역 보러 가기
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <button id="btn-keep-browsing" class="btn btn-neutral" type="button">
+            계속 둘러보기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 스크립트 순서: data.js → common.js → mate.js (AI_GUIDE.md) -->
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/mate.js"></script>
+</body>
+</html>
