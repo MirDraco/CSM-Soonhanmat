@@ -1,0 +1,427 @@
+/* mypage.css — 마이페이지 화면 전용 (담당: 이준모) / 디자인: DESIGN.md */
+
+/* 전체 페이지: 섹션 간 24px, 하단 탭바 높이 + 여유 공간 확보 */
+.mypage-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+  padding-bottom: calc(var(--tabbar-height) + 40px);
+}
+
+/* 상단 바: 우측 상단 다크모드 버튼(44px)과 겹치지 않게 오른쪽 여백 확보 */
+.mypage-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--touch-min);
+  padding-right: 52px;
+}
+
+.mypage-title {
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- 1. 내 프로필 요약 카드 ---------- */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+}
+
+.profile-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.profile-avatar {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 24px;
+  overflow: hidden;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.profile-name {
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.profile-dept {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.profile-edit-btn:active {
+  background: var(--color-neutral-bg);
+  transform: scale(0.99);
+}
+
+/* ---------- 2. 내 매칭 현황 / 활동 요약 대시보드 ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.stat-box:active {
+  background: var(--color-neutral-bg);
+}
+
+.stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.stat-label {
+  font-size: var(--font-size-tiny);
+  font-weight: 600;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 3. 내 공강 시간 & 선호 음식 설정 카드 ---------- */
+.pref-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+}
+
+.pref-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pref-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.pref-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pref-sub-label {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: var(--color-text-sub);
+}
+
+.pref-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* mate.css의 meta-pill 스타일 계승 */
+.pref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-neutral-bg);
+  color: var(--color-text-sub);
+  font-size: var(--font-size-caption);
+  font-weight: 500;
+}
+
+.pref-pill.active {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.pref-divider {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- 4. 최근 매칭 내역 리스트 ---------- */
+.history-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card);
+}
+
+.history-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card);
+}
+
+.history-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.history-card:active {
+  transform: scale(0.99);
+}
+
+.history-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.history-partner {
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.history-meta {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 상태 배지: mate.css의 overlap-badge 규격과 통일 */
+.status-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-tiny);
+  font-weight: 700;
+}
+
+.status-badge.matched {
+  background: var(--color-status-matched-bg);
+  color: var(--color-status-matched);
+}
+
+.status-badge.pending {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.status-badge.done {
+  background: var(--color-neutral-bg);
+  color: var(--color-neutral-text);
+}
+
+/* ---------- 5. 계정 및 앱 설정 메뉴 리스트 ---------- */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 12px var(--space);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.menu-item:last-child {
+  border-bottom: 0;
+}
+
+.menu-item:active {
+  background: var(--color-neutral-bg);
+}
+
+.menu-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-item-icon {
+  color: var(--color-text-sub);
+  font-size: 15px;
+}
+
+.menu-item-chevron {
+  color: var(--color-text-sub);
+  font-size: 12px;
+}
+
+.menu-item.danger {
+  color: var(--color-accent);
+}
+
+.menu-item.danger .menu-item-icon {
+  color: var(--color-accent);
+}
+
+/* ---------- 6. 프로필 수정 바텀 시트 모달 ---------- */
+.mypage-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space);
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.mypage-modal-backdrop[hidden] {
+  display: none;
+}
+
+.mypage-modal-sheet {
+  width: 100%;
+  max-width: 398px;
+  padding: 20px var(--space);
+  border-radius: var(--radius-card, 16px);
+  background: var(--color-surface);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.mypage-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mypage-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
