@@ -8,20 +8,16 @@
   padding-bottom: calc(var(--tabbar-height) + 136px);
 }
 
-/* 상단 바: 오른쪽 위 다크모드 버튼(44px)과 겹치지 않게 오른쪽 여백 확보 */
-.mate-topbar {
+/* 맨 위 로고 줄: 오른쪽 위 다크모드 버튼(44px) 자리 확보 */
+.mate-header {
   display: flex;
   align-items: center;
   min-height: var(--touch-min);
   padding-right: 52px;
 }
 
-.mate-home-btn {
-  width: auto;
+.mate-header .logo {
   min-height: var(--touch-min);
-  padding: 8px 14px;
-  font-size: var(--font-size-caption);
-  font-weight: 600;
 }
 
 /* 페이지 제목 */
