@@ -10,7 +10,29 @@
   <link rel="stylesheet" href="css/login.css">
 </head>
 
-<body data-page="login">
+<body data-page="login" class="is-splashing">
+  <!-- 입장 스플래시(로딩) 화면: 1.5초 후 로그인 화면으로 크로스 페이드 -->
+  <div class="splash" id="splash" role="status" aria-live="polite" aria-label="순한맛 로딩 중">
+    <div class="splash-inner">
+      <div class="splash-center">
+        <div class="splash-symbol-wrap">
+          <img class="splash-symbol" src="images/soonhanmat-logo.png" alt="순한맛 로고">
+        </div>
+        <p class="logo splash-wordmark"><span class="logo-point">순</span>한맛</p>
+        <p class="caption splash-slogan">공강 시간, 같이 밥 먹을 사람 찾기</p>
+      </div>
+
+      <div class="splash-footer">
+        <p class="caption splash-status">오늘 공강 메이트 찾는 중...</p>
+        <div class="splash-dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 0 로그인 (담당: 박민찬) -->
   <main class="app login">
 
@@ -52,6 +74,7 @@
 
   </main>
   <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
 </body>
 
 </html>
