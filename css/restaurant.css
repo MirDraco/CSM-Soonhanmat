@@ -60,7 +60,7 @@
   align-items: center;
   gap: 14px;
   width: 100%;
-  min-height: 104px;
+  min-height: 80px;
   padding: var(--space);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -117,16 +117,12 @@
   font-weight: 600;
 }
 
-.restaurant-menu,
-.restaurant-meta {
-  font-size: var(--font-size-caption);
-}
-
 .restaurant-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   color: var(--color-text-sub);
+  font-size: var(--font-size-caption);
   font-weight: 400;
 }
 
@@ -223,15 +219,18 @@
 .modal-summary-box {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   padding: 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-button);
   background: var(--color-bg);
 }
 
-.modal-summary-box .caption {
-  color: var(--color-text-sub);
+.modal-summary-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .modal-actions {
