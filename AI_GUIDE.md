@@ -40,7 +40,7 @@
 | 0 | 로그인 | 서비스 로고, 아이디·비밀번호 입력칸 | [로그인] → main.html (입력값 확인 없이 이동, 실제 인증 없음) |
 | 1 | 메인 | 서비스 소개, 주요 메뉴 안내, 하단 탭 | [메이트 찾기] → mate.html, [식당 보기] → restaurant.html, [마이 페이지] → mypage.html |
 | 2 | 메이트 찾기 | 장소·시간·메뉴 필터, 가상 학생 목록(공강 시간·선호 음식) | [매칭 신청] → 신청 완료 표시 → mypage.html 신청 내역, [메인으로] → main.html |
-| 3 | 식당 | 필터, 식당 목록(대표 메뉴·가격·위치), 상세 정보 | [식당 선택] → mate.html?restaurant=식당id (장소가 채워진 채로), [메인으로] → main.html |
+| 3 | 식당 | 카테고리 필터(한식·중식·일식·분식·베트남), 교내 식당 목록(식당명·카테고리·위치) | [식당 선택] → mate.html?restaurant=식당id (장소가 채워진 채로), [메인으로] → main.html |
 | 4 | 마이 | 프로필(사진 수정), 선호 음식·공강 시간, 매칭 신청 내역 | [메이트 찾기] → mate.html, [로그아웃] → index.html, [메인으로] → main.html |
 
 - 로그인을 뺀 모든 화면 아래에 하단 탭(메인 / 메이트 찾기 / 식당 / 마이)이 있다. `common.js`가 그린다.
@@ -51,8 +51,8 @@
 const students = [ // 가상 학생 8명
   { id: 1, nick: "국밥러버", major: "경영학과", grade: 2, free: [{ day: "화", start: "12:00", end: "13:30" }], food: "한식", photo: "images/main/student1.png" },
 ];
-const restaurants = [ // 식당 8곳
-  { id: 1, name: "크앙분식", menu: "스팸마요덮밥", price: 0, location: "향설 2 식당", walk: 0 },
+const restaurants = [ // 순천향대 교내 식당 10곳 (category: "한식" | "중식" | "일식" | "분식" | "베트남")
+  { id: 1, name: "크앙분식", category: "분식", location: "향설생활관 2 식당" },
 ];
 const matches = [ // 매칭 신청 내역 3개
   { id: 1, studentId: 1, date: "12/2(화)", time: "12:10", restaurantId: 1, status: "신청됨" }, // status: "신청됨" | "매칭 완료" | "취소"
