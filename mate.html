@@ -147,8 +147,8 @@
       <span id="cta-summary-text" class="caption">조건에 맞는 메이트를 찾아볼게요</span>
     </div>
     <button id="btn-match" class="btn btn-primary" type="button">
-      <i class="fa-solid fa-user-group" aria-hidden="true"></i>
-      <span id="btn-match-label">매칭 하기</span>
+      <i id="btn-match-icon" class="fa-solid fa-shuffle" aria-hidden="true"></i>
+      <span id="btn-match-label">빠른 매칭(랜덤)</span>
     </button>
   </div>
 
@@ -158,7 +158,7 @@
       <!-- 단계 1: 신청 확인 -->
       <div id="modal-step-confirm" class="modal-step">
         <div class="modal-header">
-          <span class="badge badge-requested">매칭 신청 확인</span>
+          <span id="modal-confirm-badge" class="badge badge-requested">매칭 신청 확인</span>
           <button id="btn-modal-close" class="modal-close-btn" type="button" aria-label="닫기">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
@@ -181,7 +181,48 @@
         </div>
       </div>
 
-      <!-- 단계 2: 신청 완료 -->
+      <!-- 단계 2: 매칭 로딩 및 완료 연출 -->
+      <div id="modal-step-loading" class="modal-step modal-loading-step" hidden aria-live="polite">
+        <div id="match-stage" class="match-stage" aria-hidden="true">
+          <!-- 간단한 배경: 구름, 건물, 나무, 바닥선 -->
+          <div class="stage-scenery">
+            <i class="fa-solid fa-cloud stage-cloud stage-cloud-1"></i>
+            <i class="fa-solid fa-cloud stage-cloud stage-cloud-2"></i>
+            <i class="fa-solid fa-building stage-building stage-building-1"></i>
+            <i class="fa-solid fa-tree stage-tree stage-tree-1"></i>
+            <i class="fa-solid fa-building stage-building stage-building-2"></i>
+            <i class="fa-solid fa-tree stage-tree stage-tree-2"></i>
+            <span class="stage-ground"></span>
+          </div>
+
+          <div class="stage-person stage-person-left">
+            <span class="person-exclaim">
+              <i class="fa-solid fa-exclamation"></i>
+            </span>
+            <i class="fa-solid fa-person person-icon"></i>
+          </div>
+
+          <div class="stage-food">
+            <i class="fa-solid fa-bowl-rice"></i>
+          </div>
+
+          <div class="stage-person stage-person-right">
+            <span class="person-exclaim">
+              <i class="fa-solid fa-exclamation"></i>
+            </span>
+            <i class="fa-solid fa-person person-icon"></i>
+          </div>
+        </div>
+
+        <div class="loading-text-wrap">
+          <h2 id="loading-status-title" class="card-title loading-status-title">
+            <span id="loading-status-label">매칭중</span><span id="loading-dots" class="loading-dots">.</span>
+          </h2>
+          <p id="loading-status-sub" class="caption">함께 밥 먹을 메이트와 연결하고 있어요.</p>
+        </div>
+      </div>
+
+      <!-- 단계 3: 신청 완료 -->
       <div id="modal-step-done" class="modal-step" hidden>
         <div class="done-header">
           <div class="done-icon" aria-hidden="true">

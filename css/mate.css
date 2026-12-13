@@ -553,3 +553,314 @@
   color: var(--color-primary);
   font-size: 28px;
 }
+
+/* ---------- 매칭 로딩 및 성공 애니메이션 ---------- */
+.modal-loading-step {
+  align-items: center;
+  text-align: center;
+  padding: 8px 0 4px;
+  gap: 18px;
+}
+
+.match-stage {
+  position: relative;
+  width: 100%;
+  height: 136px;
+  border-radius: var(--radius-button);
+  background: var(--color-primary);
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .match-stage {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+/* 배경: 구름, 건물, 나무, 바닥선 */
+.stage-scenery {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--color-on-primary);
+}
+
+:root[data-theme="dark"] .stage-scenery {
+  color: var(--color-text-sub);
+}
+
+.stage-cloud {
+  position: absolute;
+  opacity: 0.24;
+  animation: cloudDrift 5s ease-in-out infinite alternate;
+}
+
+.stage-cloud-1 {
+  top: 12px;
+  left: 14%;
+  font-size: 20px;
+}
+
+.stage-cloud-2 {
+  top: 18px;
+  right: 16%;
+  font-size: 16px;
+  animation-delay: -2.2s;
+}
+
+.stage-building {
+  position: absolute;
+  bottom: 16px;
+  opacity: 0.16;
+  line-height: 1;
+}
+
+.stage-building-1 {
+  left: 5%;
+  font-size: 40px;
+}
+
+.stage-building-2 {
+  right: 12%;
+  font-size: 34px;
+}
+
+.stage-tree {
+  position: absolute;
+  bottom: 16px;
+  opacity: 0.22;
+  line-height: 1;
+}
+
+.stage-tree-1 {
+  left: 16%;
+  font-size: 22px;
+}
+
+.stage-tree-2 {
+  right: 4%;
+  font-size: 24px;
+}
+
+.stage-ground {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 16px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  opacity: 0.22;
+}
+
+.stage-food {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-primary);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.stage-person {
+  position: absolute;
+  bottom: 18px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-on-primary);
+}
+
+:root[data-theme="dark"] .stage-person {
+  color: var(--color-primary);
+}
+
+.stage-person-left {
+  left: 26%;
+  transform: translateX(-50%);
+}
+
+.stage-person-right {
+  left: 74%;
+  transform: translateX(-50%);
+}
+
+.person-icon {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.person-exclaim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-primary);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0.6px 0 0 currentColor, -0.6px 0 0 currentColor;
+  opacity: 0;
+  transform: translateY(6px) scale(0.4);
+}
+
+/* 빠른 매칭(랜덤) 탐색 중: 왼쪽 끝에서 중앙으로 다가오고 오른쪽 사람은 숨김 */
+.match-stage.is-finding .stage-person-right {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.match-stage.is-finding .stage-person-left {
+  animation: personApproachLeft 0.75s ease-in-out infinite;
+}
+
+/* 로딩 중: 오른쪽 끝에서 중앙으로 다가오는 애니메이션 반복 */
+.match-stage.is-loading .stage-person-right {
+  animation: personApproach 0.8s ease-in-out infinite;
+}
+
+/* 매칭 성공: 양쪽 사람 머리 위로 느낌표 + 기뻐하며 점프 */
+.match-stage.is-matched .stage-person-left,
+.match-stage.is-matched .stage-person-right {
+  animation: happyJump 0.85s ease-in-out;
+}
+
+.match-stage.is-matched .person-exclaim {
+  animation: exclaimPop 0.32s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+.match-stage.is-matched .stage-food {
+  animation: foodPop 0.45s ease;
+}
+
+.loading-text-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.loading-status-title {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.loading-dots {
+  display: inline-block;
+  min-width: 1.5em;
+  text-align: left;
+}
+
+@keyframes personApproachLeft {
+  0% {
+    left: 6%;
+    transform: translate(-50%, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-50%, -4px);
+  }
+  55% {
+    transform: translate(-50%, 0);
+  }
+  75% {
+    transform: translate(-50%, -4px);
+  }
+  88% {
+    left: 26%;
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  100% {
+    left: 26%;
+    transform: translate(-50%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes personApproach {
+  0% {
+    left: 94%;
+    transform: translate(-50%, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-50%, -4px);
+  }
+  55% {
+    transform: translate(-50%, 0);
+  }
+  75% {
+    transform: translate(-50%, -4px);
+  }
+  88% {
+    left: 74%;
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  100% {
+    left: 74%;
+    transform: translate(-50%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes happyJump {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  20% {
+    transform: translate(-50%, -16px);
+  }
+  42% {
+    transform: translate(-50%, 0);
+  }
+  66% {
+    transform: translate(-50%, -12px);
+  }
+  86% {
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes exclaimPop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes foodPop {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+  }
+  45% {
+    transform: translateX(-50%) scale(1.14);
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-6px);
+  }
+  100% {
+    transform: translateX(6px);
+  }
+}

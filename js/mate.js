@@ -130,8 +130,29 @@
     prefilledFromRestaurant: false,
     selectedStudentId: null,
     requestedIds: new Set(),
-    pendingMatchStudent: null
+    pendingMatchStudent: null,
+    isLoadingMatch: false
   };
+
+  // ---------- 로딩 애니메이션 타이머 ----------
+  let dotTimer = null;
+  let matchTimer = null;
+  let doneTimer = null;
+
+  function clearMatchingTimers() {
+    if (dotTimer) {
+      clearInterval(dotTimer);
+      dotTimer = null;
+    }
+    if (matchTimer) {
+      clearTimeout(matchTimer);
+      matchTimer = null;
+    }
+    if (doneTimer) {
+      clearTimeout(doneTimer);
+      doneTimer = null;
+    }
+  }
 
   // ---------- DOM 참조 ----------
   let dom = {};
@@ -428,7 +449,8 @@
 
     if (filteredList.length === 0) {
       dom.btnMatch.disabled = true;
-      dom.btnMatchLabel.textContent = "매칭 하기";
+      dom.btnMatchIcon.className = "fa-solid fa-shuffle";
+      dom.btnMatchLabel.textContent = "빠른 매칭(랜덤)";
       dom.ctaSummaryText.textContent = "조건에 맞는 메이트가 없어요. 필터를 조정해 보세요.";
       return;
     }
@@ -441,14 +463,16 @@
       if (selectedSlot) parts.push(formatSlot(selectedSlot));
       if (placeInfo.selected) parts.push(placeInfo.label);
       dom.ctaSummaryText.textContent = parts.join(" · ");
+      dom.btnMatchIcon.className = "fa-solid fa-user-group";
       dom.btnMatchLabel.textContent = chosen.nick + "님과 매칭 하기";
     } else {
-      const parts = ["조건에 맞는 메이트 " + filteredList.length + "명"];
+      const parts = ["조건에 맞는 메이트 " + filteredList.length + "명 중 랜덤 매칭"];
       if (state.food !== "전체") parts.push(state.food);
       if (selectedSlot) parts.push(formatSlot(selectedSlot));
       if (placeInfo.selected) parts.push(placeInfo.label);
       dom.ctaSummaryText.textContent = parts.join(" · ");
-      dom.btnMatchLabel.textContent = "매칭 하기";
+      dom.btnMatchIcon.className = "fa-solid fa-shuffle";
+      dom.btnMatchLabel.textContent = "빠른 매칭(랜덤)";
     }
   }
 
@@ -462,9 +486,11 @@
       if (explicit) return explicit;
     }
 
-    // 직접 고르지 않았으면 아직 신청하지 않은 첫 번째 추천 메이트를 골라요
-    const unrequested = list.find(function (s) { return !state.requestedIds.has(s.id); });
-    return unrequested || list[0];
+    // 아무도 선택하지 않았으면 필터된 메이트 중 랜덤으로 한 명을 골라요
+    const unrequested = list.filter(function (s) { return !state.requestedIds.has(s.id); });
+    const pool = unrequested.length > 0 ? unrequested : list;
+    const randomIndex = Math.floor(Math.random() * pool.length);
+    return pool[randomIndex];
   }
 
   function getMatchTimeLabel(student) {
@@ -506,22 +532,114 @@
     }).join("");
   }
 
-  function openConfirmModal() {
-    const target = pickMatchTarget();
-    if (!target) return;
-
+  function showConfirmStep(target, isRandomPick) {
     state.pendingMatchStudent = target;
-    const isAutoPicked = state.selectedStudentId === null;
 
+    dom.modalConfirmBadge.textContent = isRandomPick ? "빠른 매칭(랜덤)" : "매칭 신청 확인";
     dom.modalTitle.textContent = target.nick + "님께 매칭을 신청할까요?";
-    dom.modalSubtitle.textContent = isAutoPicked
-      ? "선택한 조건에 가장 잘 맞는 학우를 추천했어요."
+    dom.modalSubtitle.textContent = isRandomPick
+      ? "함께 먹을 메이트 중 랜덤으로 한 명을 찾았어요."
       : "선택한 조건으로 함께 식사할 메이트에게 신청을 보내요.";
     dom.modalSummaryBox.innerHTML = buildSummaryHtml(target);
 
+    dom.matchStage.classList.remove("is-finding", "is-loading", "is-matched");
     dom.modalStepConfirm.hidden = false;
+    dom.modalStepLoading.hidden = true;
     dom.modalStepDone.hidden = true;
     dom.matchModal.hidden = false;
+  }
+
+  function openConfirmModal() {
+    if (state.isLoadingMatch) return;
+    const target = pickMatchTarget();
+    if (!target) return;
+
+    clearMatchingTimers();
+    const isRandomPick = state.selectedStudentId === null;
+
+    if (!isRandomPick) {
+      state.isLoadingMatch = false;
+      showConfirmStep(target, false);
+      return;
+    }
+
+    // 빠른 매칭(랜덤): 왼쪽에서 사람이 다가오는 탐색 애니메이션 먼저 재생
+    state.isLoadingMatch = true;
+    state.pendingMatchStudent = target;
+
+    dom.modalStepConfirm.hidden = true;
+    dom.modalStepDone.hidden = true;
+    dom.modalStepLoading.hidden = false;
+    dom.matchModal.hidden = false;
+
+    dom.matchStage.classList.remove("is-finding", "is-loading", "is-matched");
+    void dom.matchStage.offsetWidth;
+    dom.matchStage.classList.add("is-finding");
+
+    let dotCount = 1;
+    dom.loadingStatusLabel.textContent = "메이트 찾는중";
+    dom.loadingDots.textContent = ".";
+    dom.loadingStatusSub.textContent = "조건에 맞는 메이트를 랜덤으로 찾고 있어요.";
+
+    dotTimer = setInterval(function () {
+      dotCount = (dotCount % 3) + 1;
+      dom.loadingDots.textContent = ".".repeat(dotCount);
+    }, 320);
+
+    matchTimer = setTimeout(function () {
+      clearMatchingTimers();
+      state.isLoadingMatch = false;
+      showConfirmStep(target, true);
+    }, 1400);
+  }
+
+  function startMatchingAnimation() {
+    const target = state.pendingMatchStudent;
+    if (!target || state.isLoadingMatch) return;
+
+    clearMatchingTimers();
+    state.isLoadingMatch = true;
+
+    dom.modalStepConfirm.hidden = true;
+    dom.modalStepDone.hidden = true;
+    dom.modalStepLoading.hidden = false;
+
+    // 로딩 애니메이션 초기화 및 시작
+    dom.matchStage.classList.remove("is-finding", "is-loading", "is-matched");
+    void dom.matchStage.offsetWidth;
+    dom.matchStage.classList.add("is-loading");
+
+    let dotCount = 1;
+    dom.loadingStatusLabel.textContent = "매칭중";
+    dom.loadingDots.textContent = ".";
+    dom.loadingStatusSub.textContent = target.nick + "님과 연결하고 있어요.";
+
+    dotTimer = setInterval(function () {
+      dotCount = (dotCount % 3) + 1;
+      dom.loadingDots.textContent = ".".repeat(dotCount);
+    }, 320);
+
+    // 1.6초 로딩 후 매칭 성공 연출(느낌표 + 점프)
+    matchTimer = setTimeout(function () {
+      if (dotTimer) {
+        clearInterval(dotTimer);
+        dotTimer = null;
+      }
+
+      dom.matchStage.classList.remove("is-loading");
+      void dom.matchStage.offsetWidth;
+      dom.matchStage.classList.add("is-matched");
+
+      dom.loadingStatusLabel.textContent = "매칭 성공!";
+      dom.loadingDots.textContent = "";
+      dom.loadingStatusSub.textContent = target.nick + "님과 함께 식사하게 됐어요!";
+
+      // 기뻐하는 점프 연출 후 신청 완료 화면으로 전환
+      doneTimer = setTimeout(function () {
+        state.isLoadingMatch = false;
+        completeMatch();
+      }, 900);
+    }, 1600);
   }
 
   function completeMatch() {
@@ -551,12 +669,16 @@
     dom.btnGoMypage.href = "mypage.html?" + params.toString();
 
     dom.modalStepConfirm.hidden = true;
+    dom.modalStepLoading.hidden = true;
     dom.modalStepDone.hidden = false;
 
     renderMateList();
   }
 
   function closeModal() {
+    if (state.isLoadingMatch) return;
+    clearMatchingTimers();
+    dom.matchStage.classList.remove("is-finding", "is-loading", "is-matched");
     dom.matchModal.hidden = true;
     state.pendingMatchStudent = null;
   }
@@ -661,7 +783,7 @@
     dom.btnMatch.addEventListener("click", openConfirmModal);
 
     // 모달 버튼들
-    dom.btnConfirmMatch.addEventListener("click", completeMatch);
+    dom.btnConfirmMatch.addEventListener("click", startMatchingAnimation);
     dom.btnCancelMatch.addEventListener("click", closeModal);
     dom.btnModalClose.addEventListener("click", closeModal);
     dom.btnKeepBrowsing.addEventListener("click", closeModal);
@@ -700,13 +822,20 @@
       mateEmpty: document.getElementById("mate-empty"),
       ctaSummaryText: document.getElementById("cta-summary-text"),
       btnMatch: document.getElementById("btn-match"),
+      btnMatchIcon: document.getElementById("btn-match-icon"),
       btnMatchLabel: document.getElementById("btn-match-label"),
       matchModal: document.getElementById("match-modal"),
       modalStepConfirm: document.getElementById("modal-step-confirm"),
+      modalStepLoading: document.getElementById("modal-step-loading"),
       modalStepDone: document.getElementById("modal-step-done"),
+      modalConfirmBadge: document.getElementById("modal-confirm-badge"),
       modalTitle: document.getElementById("modal-title"),
       modalSubtitle: document.getElementById("modal-subtitle"),
       modalSummaryBox: document.getElementById("modal-summary-box"),
+      matchStage: document.getElementById("match-stage"),
+      loadingStatusLabel: document.getElementById("loading-status-label"),
+      loadingDots: document.getElementById("loading-dots"),
+      loadingStatusSub: document.getElementById("loading-status-sub"),
       doneMessage: document.getElementById("done-message"),
       doneSummaryBox: document.getElementById("done-summary-box"),
       btnConfirmMatch: document.getElementById("btn-confirm-match"),
