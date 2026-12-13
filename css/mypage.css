@@ -73,6 +73,17 @@
   flex-wrap: wrap;
 }
 
+.verify-badge-btn {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.verify-badge-btn:active {
+  transform: scale(0.96);
+}
+
 .profile-name {
   font-size: var(--font-size-h2);
   font-weight: 700;
@@ -308,6 +319,41 @@
   color: var(--color-neutral-text);
 }
 
+.status-badge.cancelled {
+  background: var(--color-status-cancelled-bg);
+  color: var(--color-status-cancelled);
+}
+
+.history-actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.history-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-status-cancelled);
+  font-family: inherit;
+  font-size: var(--font-size-tiny);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.history-cancel-btn:active {
+  background: var(--color-status-cancelled-bg);
+  transform: scale(0.96);
+}
+
 /* ---------- 5. 계정 및 앱 설정 메뉴 리스트 ---------- */
 .menu-list {
   display: flex;
@@ -394,6 +440,34 @@
   background: var(--color-surface);
 }
 
+.mypage-modal-sheet .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mypage-modal-sheet .modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-neutral-bg);
+  color: var(--color-neutral-text);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.mypage-modal-sheet .modal-close-btn:active {
+  transform: scale(0.95);
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
@@ -424,4 +498,40 @@
   outline: none;
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* ---------- 7. 재학생 인증 모달 ---------- */
+.verify-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.verify-step[hidden] {
+  display: none;
+}
+
+.verify-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.verify-done {
+  align-items: center;
+  text-align: center;
+  padding-top: 8px;
+}
+
+.verify-done-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-pill);
+  background: var(--color-status-matched-bg);
+  color: var(--color-status-matched);
+  font-size: 26px;
 }

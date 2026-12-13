@@ -15,34 +15,12 @@
   padding-right: 52px;
 }
 
-/* 인사 + 내 공강 요약 */
+/* 인사 */
 .greeting {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-
-.my-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.summary-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text-sub);
-  font-size: var(--font-size-caption);
-  font-weight: 500;
-}
-
-.summary-pill i { color: var(--color-primary); }
-.summary-pill-food i { color: var(--color-accent); }
 
 /* 핵심 행동 히어로 카드 (.btn-primary 1개 집중) */
 .hero {

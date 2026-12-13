@@ -28,7 +28,10 @@
         <div class="profile-info">
           <div class="profile-name-row">
             <h2 class="profile-name" id="profileName">김순대</h2>
-            <span class="badge badge-requested">재학생 인증</span>
+            <button type="button" class="badge badge-requested verify-badge-btn" id="openVerifyModalBtn">
+              <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+              <span id="verifyBadgeLabel">재학생 인증</span>
+            </button>
           </div>
           <p class="profile-dept" id="profileDept">컴퓨터소프트웨어공학과 · 23학번</p>
         </div>
@@ -66,28 +69,8 @@
     <section class="history-section">
       <h2 class="section-title">매칭 신청 내역</h2>
 
-      <div class="history-list">
-        <article class="history-card">
-          <div class="history-info">
-            <div class="history-top">
-              <h3 class="history-partner">박국밥</h3>
-              <span class="caption">· 경영학과</span>
-            </div>
-            <p class="history-meta">화 12:00 · 순대국밥 본점</p>
-          </div>
-          <span class="status-badge matched">매칭 성사</span>
-        </article>
-
-        <article class="history-card">
-          <div class="history-info">
-            <div class="history-top">
-              <h3 class="history-partner">이초밥</h3>
-              <span class="caption">· 시각디자인학과</span>
-            </div>
-            <p class="history-meta">목 12:30 · 학교 앞 우동집</p>
-          </div>
-          <span class="status-badge pending">수락 대기</span>
-        </article>
+      <div class="history-list" id="historyList">
+        <!-- js/mypage.js에서 data.js 및 매칭 신청 내역을 렌더링 -->
       </div>
     </section>
 
@@ -117,6 +100,39 @@
     </div>
   </div>
 
+  <!-- 재학생 인증 모달 -->
+  <div class="mypage-modal-backdrop" id="verifyModal" hidden>
+    <div class="mypage-modal-sheet card" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle">
+      <div class="modal-header">
+        <h2 class="card-title" id="verifyModalTitle">재학생 인증</h2>
+        <button type="button" class="modal-close-btn" id="closeVerifyModalBtn" aria-label="닫기">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="verifyStepForm" class="verify-step">
+        <p class="caption">학교 이메일을 입력하면 재학생 인증을 진행할 수 있어요.</p>
+        <form id="verifyEmailForm" class="verify-form">
+          <div class="form-group">
+            <label class="form-label" for="inputSchoolEmail">학교 이메일</label>
+            <input class="mypage-input" type="email" id="inputSchoolEmail" placeholder="example@sch.ac.kr" required>
+          </div>
+          <button type="submit" class="btn btn-primary">확인</button>
+        </form>
+      </div>
+
+      <div id="verifyStepDone" class="verify-step verify-done" hidden>
+        <div class="verify-done-icon" aria-hidden="true">
+          <i class="fa-regular fa-circle-check"></i>
+        </div>
+        <h3 class="card-title">재학생 인증이 완료됐어요!</h3>
+        <p class="caption" id="verifyDoneEmail"></p>
+        <button type="button" class="btn btn-primary" id="confirmVerifyDoneBtn">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
   <script src="js/common.js"></script>
   <script src="js/mypage.js"></script>
 </body>

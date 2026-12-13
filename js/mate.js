@@ -115,11 +115,33 @@
   ];
 
   const BASE_FOOD_CATEGORIES = ["전체", "한식", "중식", "일식", "양식", "분식", "패스트푸드"];
+  const MATCH_STORAGE_KEY = "soonhanmat-matches";
 
   // data.js 전역 변수가 있으면 우선 사용하고, 없으면 기본 더미 데이터 사용
   const currentMe = typeof me !== "undefined" && me ? me : FALLBACK_ME;
   const studentList = typeof students !== "undefined" && Array.isArray(students) ? students : FALLBACK_STUDENTS;
   const restaurantList = typeof restaurants !== "undefined" && Array.isArray(restaurants) ? restaurants : FALLBACK_RESTAURANTS;
+
+  function loadSavedMatches() {
+    try {
+      const raw = localStorage.getItem(MATCH_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveMatchRecord(record) {
+    try {
+      const list = loadSavedMatches();
+      list.unshift(record);
+      localStorage.setItem(MATCH_STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {
+      // localStorage가 막혀 있어도 URL 쿼리로 마이 페이지에 전달해요.
+    }
+  }
 
   // ---------- 화면 상태 ----------
   const state = {
@@ -653,9 +675,23 @@
     const timeLabel = getMatchTimeLabel(target);
     const foodLabel = state.food !== "전체" ? state.food : (target.food || "");
 
+    const matchRecord = {
+      id: "req-" + Date.now(),
+      studentId: target.id,
+      studentNick: target.nick,
+      studentMajor: target.major || "",
+      time: timeLabel || "시간 협의",
+      food: foodLabel,
+      restaurantId: placeInfo.restaurantId ? Number(placeInfo.restaurantId) : null,
+      place: placeInfo.label || "미정 (만나서 정하기)",
+      status: "신청됨"
+    };
+    saveMatchRecord(matchRecord);
+
     // 화면 사이 값 전달은 URL 쿼리로 (AI_GUIDE.md)
     const params = new URLSearchParams();
     params.set("matched", String(target.id));
+    params.set("reqId", matchRecord.id);
     if (foodLabel) params.set("food", foodLabel);
     if (timeLabel) params.set("time", timeLabel);
     if (placeInfo.restaurantId) {
@@ -664,9 +700,17 @@
       params.set("place", placeInfo.label);
     }
 
+    const mypageHref = "mypage.html?" + params.toString();
+
     dom.doneMessage.textContent = target.nick + "님께 매칭 신청을 보냈어요. 마이 페이지에서 내역을 확인할 수 있어요.";
     dom.doneSummaryBox.innerHTML = buildSummaryHtml(target);
-    dom.btnGoMypage.href = "mypage.html?" + params.toString();
+    dom.btnGoMypage.href = mypageHref;
+
+    // localStorage가 제한된 환경에서 하단 마이 탭을 눌러도 최신 신청이 연동되도록 보강
+    const mypageTab = document.querySelector('.tabbar a[href^="mypage.html"]');
+    if (mypageTab) {
+      mypageTab.href = mypageHref;
+    }
 
     dom.modalStepConfirm.hidden = true;
     dom.modalStepLoading.hidden = true;
@@ -844,6 +888,12 @@
       btnGoMypage: document.getElementById("btn-go-mypage"),
       btnKeepBrowsing: document.getElementById("btn-keep-browsing")
     };
+
+    loadSavedMatches().forEach(function (item) {
+      if (item && item.studentId != null && item.status !== "취소") {
+        state.requestedIds.add(Number(item.studentId));
+      }
+    });
 
     renderPlaceOptions();
     applyUrlParams();
