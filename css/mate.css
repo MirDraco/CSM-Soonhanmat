@@ -272,6 +272,19 @@
   background: var(--color-primary-light);
 }
 
+.mate-card.requested {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.mate-card.requested:active {
+  transform: none;
+}
+
+.mate-card.requested .mate-select-indicator {
+  opacity: 0;
+}
+
 .mate-avatar {
   flex-shrink: 0;
   display: inline-flex;
@@ -854,6 +867,15 @@
   45% {
     transform: translateX(-50%) scale(1.14);
   }
+}
+
+.chip-my-food i {
+  color: var(--color-accent);
+  font-size: 12px;
+}
+
+.chip-my-food.selected i {
+  color: var(--color-primary);
 }
 
 @keyframes cloudDrift {

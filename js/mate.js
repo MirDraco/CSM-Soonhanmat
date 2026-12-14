@@ -114,11 +114,81 @@
     { id: 8, name: "홍대 마라탕", menu: "소고기 마라탕", price: 10000, location: "후문 상가", walk: 6 }
   ];
 
-  const BASE_FOOD_CATEGORIES = ["전체", "한식", "중식", "일식", "양식", "분식", "패스트푸드"];
+  const BASE_FOOD_CATEGORIES = ["전체", "한식", "중식", "일식", "양식", "분식", "베트남"];
+  const MY_FOOD_FILTER = "__MY_PREF__";
   const MATCH_STORAGE_KEY = "soonhanmat-matches";
+  const CANCELLED_DEFAULT_KEY = "soonhanmat-cancelled-defaults";
+  const FREE_TIMES_STORAGE_KEY = "soonhanmat-free-times";
+  const FOODS_STORAGE_KEY = "soonhanmat-foods";
+  const PROFILE_STORAGE_KEY = "soonhanmat-profile";
 
-  // data.js 전역 변수가 있으면 우선 사용하고, 없으면 기본 더미 데이터 사용
-  const currentMe = typeof me !== "undefined" && me ? me : FALLBACK_ME;
+  function parseSavedFreeSlot(item) {
+    if (!item || typeof item !== "object") return null;
+    const rawDay = String(item.day || "").trim();
+    const day = rawDay.replace(/요일$/, "");
+    if (!day) return null;
+
+    if (item.start && item.end) {
+      return { day: day, start: String(item.start), end: String(item.end) };
+    }
+
+    const match = String(item.slot || "").match(/(\d{1,2}:\d{2})\s*~\s*(\d{1,2}:\d{2})/);
+    if (!match) return null;
+    return { day: day, start: match[1], end: match[2] };
+  }
+
+  function loadSyncedMe() {
+    const baseMe = typeof me !== "undefined" && me ? me : FALLBACK_ME;
+    const defaultFoods = Array.isArray(baseMe.foods)
+      ? baseMe.foods.slice()
+      : (baseMe.food ? [baseMe.food] : []);
+    const synced = Object.assign({}, baseMe, {
+      free: Array.isArray(baseMe.free) ? baseMe.free.slice() : [],
+      foods: defaultFoods
+    });
+
+    try {
+      const freeRaw = localStorage.getItem(FREE_TIMES_STORAGE_KEY);
+      if (freeRaw !== null) {
+        const parsedFree = JSON.parse(freeRaw);
+        if (Array.isArray(parsedFree)) {
+          synced.free = parsedFree.map(parseSavedFreeSlot).filter(Boolean);
+        }
+      }
+    } catch (e) {
+      // 저장소 접근이 막혀 있으면 기본값을 유지해요.
+    }
+
+    try {
+      const foodsRaw = localStorage.getItem(FOODS_STORAGE_KEY);
+      if (foodsRaw !== null) {
+        const parsedFoods = JSON.parse(foodsRaw);
+        if (Array.isArray(parsedFoods)) {
+          synced.foods = parsedFoods.filter(Boolean);
+          synced.food = synced.foods.join(", ");
+        }
+      }
+    } catch (e) {
+      // 저장소 접근이 막혀 있으면 기본값을 유지해요.
+    }
+
+    try {
+      const profileRaw = localStorage.getItem(PROFILE_STORAGE_KEY);
+      if (profileRaw) {
+        const parsedProfile = JSON.parse(profileRaw);
+        if (parsedProfile && typeof parsedProfile.nickname === "string" && parsedProfile.nickname.trim()) {
+          synced.nick = parsedProfile.nickname.trim();
+        }
+      }
+    } catch (e) {
+      // 저장소 접근이 막혀 있으면 기본값을 유지해요.
+    }
+
+    return synced;
+  }
+
+  // data.js 전역 변수가 있으면 우선 사용하고, 마이 페이지 저장값과 동기화해요.
+  let currentMe = loadSyncedMe();
   const studentList = typeof students !== "undefined" && Array.isArray(students) ? students : FALLBACK_STUDENTS;
   const restaurantList = typeof restaurants !== "undefined" && Array.isArray(restaurants) ? restaurants : FALLBACK_RESTAURANTS;
 
@@ -140,6 +210,44 @@
       localStorage.setItem(MATCH_STORAGE_KEY, JSON.stringify(list));
     } catch (e) {
       // localStorage가 막혀 있어도 URL 쿼리로 마이 페이지에 전달해요.
+    }
+  }
+
+  function loadCancelledDefaultIds() {
+    try {
+      const raw = localStorage.getItem(CANCELLED_DEFAULT_KEY);
+      if (!raw) return new Set();
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? new Set(parsed.map(String)) : new Set();
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function syncRequestedIds() {
+    state.requestedIds.clear();
+
+    loadSavedMatches().forEach(function (item) {
+      if (item && item.studentId != null && item.status !== "취소") {
+        state.requestedIds.add(Number(item.studentId));
+      }
+    });
+
+    const defaultMatchList = typeof matches !== "undefined" && Array.isArray(matches) ? matches : [];
+    const cancelledDefaults = loadCancelledDefaultIds();
+    defaultMatchList.forEach(function (item) {
+      if (
+        item &&
+        item.studentId != null &&
+        item.status === "신청됨" &&
+        !cancelledDefaults.has(String(item.id))
+      ) {
+        state.requestedIds.add(Number(item.studentId));
+      }
+    });
+
+    if (state.selectedStudentId !== null && state.requestedIds.has(state.selectedStudentId)) {
+      state.selectedStudentId = null;
     }
   }
 
@@ -220,6 +328,13 @@
     return Array.isArray(currentMe.free) ? currentMe.free : [];
   }
 
+  function getMyPreferredFoods() {
+    if (Array.isArray(currentMe.foods)) {
+      return currentMe.foods.filter(Boolean);
+    }
+    return currentMe.food ? [currentMe.food] : [];
+  }
+
   function hasOverlapWithMe(student) {
     const mySlots = getMyFreeSlots();
     const stuSlots = Array.isArray(student.free) ? student.free : [];
@@ -276,9 +391,14 @@
   // ---------- 필터링 ----------
   function getFilteredStudents() {
     const selectedSlot = getSelectedTimeSlot();
+    const myFoods = getMyPreferredFoods();
 
     const filtered = studentList.filter(function (student) {
-      if (state.food !== "전체" && student.food !== state.food) {
+      if (state.food === MY_FOOD_FILTER) {
+        if (myFoods.length > 0 && myFoods.indexOf(student.food) === -1) {
+          return false;
+        }
+      } else if (state.food !== "전체" && student.food !== state.food) {
         return false;
       }
       if (selectedSlot) {
@@ -302,19 +422,50 @@
   // ---------- 렌더링: 필터 ----------
   function renderFoodChips() {
     const categories = getFoodCategories();
-    dom.foodChips.innerHTML = categories.map(function (category) {
+    const myFoods = getMyPreferredFoods();
+
+    if (state.food === MY_FOOD_FILTER && myFoods.length === 0) {
+      state.food = "전체";
+    }
+
+    const chips = [];
+    const isAllSelected = state.food === "전체";
+    chips.push(
+      '<button type="button" class="chip' + (isAllSelected ? " selected" : "") + '"' +
+      ' data-food="전체"' +
+      ' aria-pressed="' + (isAllSelected ? "true" : "false") + '">' +
+      "전체" +
+      "</button>"
+    );
+
+    if (myFoods.length > 0) {
+      const isMyFoodSelected = state.food === MY_FOOD_FILTER;
+      chips.push(
+        '<button type="button" class="chip chip-my-food' + (isMyFoodSelected ? " selected" : "") + '"' +
+        ' data-food="' + MY_FOOD_FILTER + '"' +
+        ' aria-pressed="' + (isMyFoodSelected ? "true" : "false") + '">' +
+        '<i class="fa-solid fa-heart" aria-hidden="true"></i>' +
+        "내 선호" +
+        "</button>"
+      );
+    }
+
+    categories.forEach(function (category) {
+      if (category === "전체") return;
       const isSelected = state.food === category;
-      return (
+      chips.push(
         '<button type="button" class="chip' + (isSelected ? " selected" : "") + '"' +
         ' data-food="' + escapeHtml(category) + '"' +
         ' aria-pressed="' + (isSelected ? "true" : "false") + '">' +
         escapeHtml(category) +
         "</button>"
       );
-    }).join("");
+    });
 
-    if (currentMe.food) {
-      dom.myFoodHint.textContent = "내 선호: " + currentMe.food;
+    dom.foodChips.innerHTML = chips.join("");
+
+    if (myFoods.length > 0) {
+      dom.myFoodHint.textContent = "내 선호: " + myFoods.join(", ");
     } else {
       dom.myFoodHint.textContent = "";
     }
@@ -345,7 +496,11 @@
     });
 
     dom.timeChips.innerHTML = chips.join("");
-    dom.myTimeHint.textContent = currentMe.nick ? currentMe.nick + "님 설정 공강" : "설정된 공강";
+    if (mySlots.length === 0) {
+      dom.myTimeHint.textContent = "마이 페이지에서 공강을 등록해 보세요";
+    } else {
+      dom.myTimeHint.textContent = currentMe.nick ? currentMe.nick + "님 설정 공강" : "설정된 공강";
+    }
   }
 
   function renderPlaceOptions() {
@@ -383,8 +538,10 @@
   function renderMateList() {
     const list = getFilteredStudents();
 
-    // 선택돼 있던 학생이 필터 결과에서 빠졌다면 선택 해제
-    const stillVisible = list.some(function (s) { return s.id === state.selectedStudentId; });
+    // 선택돼 있던 학생이 필터 결과에서 빠졌거나 이미 신청됨 상태면 선택 해제
+    const stillVisible = list.some(function (s) {
+      return s.id === state.selectedStudentId && !state.requestedIds.has(s.id);
+    });
     if (!stillVisible) {
       state.selectedStudentId = null;
     }
@@ -401,8 +558,8 @@
     dom.mateEmpty.hidden = true;
 
     dom.mateList.innerHTML = list.map(function (student) {
-      const isSelected = student.id === state.selectedStudentId;
       const isRequested = state.requestedIds.has(student.id);
+      const isSelected = !isRequested && student.id === state.selectedStudentId;
       const overlap = hasOverlapWithMe(student);
       const freeText = Array.isArray(student.free) && student.free.length > 0
         ? student.free.map(formatSlot).join(" · ")
@@ -418,8 +575,11 @@
         : '<i class="fa-solid fa-user" aria-hidden="true"></i>';
 
       return (
-        '<button type="button" class="mate-card card' + (isSelected ? " selected" : "") + '"' +
+        '<button type="button" class="mate-card card' +
+        (isSelected ? " selected" : "") +
+        (isRequested ? " requested" : "") + '"' +
         ' role="radio" aria-checked="' + (isSelected ? "true" : "false") + '"' +
+        (isRequested ? ' disabled aria-disabled="true"' : "") +
         ' data-student-id="' + escapeHtml(student.id) + '">' +
           '<span class="mate-avatar">' + avatarInner + "</span>" +
           '<div class="mate-card-body">' +
@@ -477,9 +637,21 @@
       return;
     }
 
+    const availableList = filteredList.filter(function (s) {
+      return !state.requestedIds.has(s.id);
+    });
+
+    if (availableList.length === 0) {
+      dom.btnMatch.disabled = true;
+      dom.btnMatchIcon.className = "fa-regular fa-circle-check";
+      dom.btnMatchLabel.textContent = "모두 신청 완료";
+      dom.ctaSummaryText.textContent = "조건에 맞는 메이트에게 모두 매칭을 신청했어요.";
+      return;
+    }
+
     dom.btnMatch.disabled = false;
 
-    const chosen = filteredList.find(function (s) { return s.id === state.selectedStudentId; });
+    const chosen = availableList.find(function (s) { return s.id === state.selectedStudentId; });
     if (chosen) {
       const parts = [chosen.nick + "님 선택됨"];
       if (selectedSlot) parts.push(formatSlot(selectedSlot));
@@ -488,8 +660,12 @@
       dom.btnMatchIcon.className = "fa-solid fa-user-group";
       dom.btnMatchLabel.textContent = chosen.nick + "님과 매칭 하기";
     } else {
-      const parts = ["조건에 맞는 메이트 " + filteredList.length + "명 중 랜덤 매칭"];
-      if (state.food !== "전체") parts.push(state.food);
+      const parts = ["조건에 맞는 메이트 " + availableList.length + "명 중 랜덤 매칭"];
+      if (state.food === MY_FOOD_FILTER) {
+        parts.push("내 선호(" + getMyPreferredFoods().join("·") + ")");
+      } else if (state.food !== "전체") {
+        parts.push(state.food);
+      }
       if (selectedSlot) parts.push(formatSlot(selectedSlot));
       if (placeInfo.selected) parts.push(placeInfo.label);
       dom.ctaSummaryText.textContent = parts.join(" · ");
@@ -504,15 +680,17 @@
     if (list.length === 0) return null;
 
     if (state.selectedStudentId !== null) {
-      const explicit = list.find(function (s) { return s.id === state.selectedStudentId; });
+      const explicit = list.find(function (s) {
+        return s.id === state.selectedStudentId && !state.requestedIds.has(s.id);
+      });
       if (explicit) return explicit;
     }
 
-    // 아무도 선택하지 않았으면 필터된 메이트 중 랜덤으로 한 명을 골라요
+    // 아직 신청하지 않은 메이트 중에서만 랜덤으로 한 명을 골라요
     const unrequested = list.filter(function (s) { return !state.requestedIds.has(s.id); });
-    const pool = unrequested.length > 0 ? unrequested : list;
-    const randomIndex = Math.floor(Math.random() * pool.length);
-    return pool[randomIndex];
+    if (unrequested.length === 0) return null;
+    const randomIndex = Math.floor(Math.random() * unrequested.length);
+    return unrequested[randomIndex];
   }
 
   function getMatchTimeLabel(student) {
@@ -534,7 +712,7 @@
   function buildSummaryHtml(student) {
     const placeInfo = getPlaceDisplayInfo();
     const timeLabel = getMatchTimeLabel(student);
-    const foodLabel = state.food !== "전체" ? state.food : (student.food || "함께 정하기");
+    const foodLabel = state.food !== "전체" && state.food !== MY_FOOD_FILTER ? state.food : (student.food || "함께 정하기");
     const majorGrade = [student.major, student.grade ? student.grade + "학년" : ""].filter(Boolean).join(" ");
 
     const rows = [
@@ -669,11 +847,11 @@
     if (!target) return;
 
     state.requestedIds.add(target.id);
-    state.selectedStudentId = target.id;
+    state.selectedStudentId = null;
 
     const placeInfo = getPlaceDisplayInfo();
     const timeLabel = getMatchTimeLabel(target);
-    const foodLabel = state.food !== "전체" ? state.food : (target.food || "");
+    const foodLabel = state.food !== "전체" && state.food !== MY_FOOD_FILTER ? state.food : (target.food || "");
 
     const matchRecord = {
       id: "req-" + Date.now(),
@@ -814,11 +992,12 @@
     dom.btnResetFilter.addEventListener("click", resetAllFilters);
     dom.btnEmptyReset.addEventListener("click", resetAllFilters);
 
-    // 학생 카드 선택 토글
+    // 학생 카드 선택 토글 (이미 신청한 메이트는 제외)
     dom.mateList.addEventListener("click", function (event) {
       const card = event.target.closest("button[data-student-id]");
       if (!card) return;
       const id = parseInt(card.dataset.studentId, 10);
+      if (state.requestedIds.has(id)) return;
       state.selectedStudentId = state.selectedStudentId === id ? null : id;
       renderMateList();
     });
@@ -842,6 +1021,39 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !dom.matchModal.hidden) {
         closeModal();
+      }
+    });
+
+    function syncFromMyPage() {
+      currentMe = loadSyncedMe();
+      syncRequestedIds();
+      if (state.food === MY_FOOD_FILTER && getMyPreferredFoods().length === 0) {
+        state.food = "전체";
+      }
+      const mySlots = getMyFreeSlots();
+      if (state.timeIndex >= mySlots.length) {
+        state.timeIndex = -1;
+      }
+      renderFoodChips();
+      renderTimeChips();
+      renderMateList();
+    }
+
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) {
+        syncFromMyPage();
+      }
+    });
+
+    window.addEventListener("storage", function (event) {
+      if (
+        event.key === FREE_TIMES_STORAGE_KEY ||
+        event.key === FOODS_STORAGE_KEY ||
+        event.key === PROFILE_STORAGE_KEY ||
+        event.key === MATCH_STORAGE_KEY ||
+        event.key === CANCELLED_DEFAULT_KEY
+      ) {
+        syncFromMyPage();
       }
     });
   }
@@ -889,11 +1101,7 @@
       btnKeepBrowsing: document.getElementById("btn-keep-browsing")
     };
 
-    loadSavedMatches().forEach(function (item) {
-      if (item && item.studentId != null && item.status !== "취소") {
-        state.requestedIds.add(Number(item.studentId));
-      }
-    });
+    syncRequestedIds();
 
     renderPlaceOptions();
     applyUrlParams();

@@ -1,170 +1,188 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>순한맛 - 마이페이지</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
-  <link rel="stylesheet" href="mypage.css" />
-</head>
-<body data-page="mypage">
-  <header class="header">
-    <div class="header-inner">
-      <div class="brand">
-        <span class="brand-badge">순</span>
-        <strong>순한맛</strong>
-        <span class="page-pill">마이페이지</span>
-      </div>
-      <div class="header-actions">
-        <button id="themeToggleBtn" type="button" class="theme-circle-btn" aria-label="다크모드 전환" title="다크모드 전환">
-          <i id="themeIcon" class="fa-solid fa-moon"></i>
-        </button>
-        <button id="headerNotiBtn" type="button" class="icon-btn" aria-label="알림">
-          <i class="fa-regular fa-bell"></i>
-          <span class="dot"></span>
-        </button>
-      </div>
-    </div>
-  </header>
 
-  <main class="container">
-    <!-- 프로필 요약 -->
-    <section class="card">
-      <div class="profile-top">
-        <div class="avatar-wrap">
-          <div id="profileAvatar" class="avatar">순</div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마이 페이지 · 순한맛</title>
+  <link rel="icon" type="image/png" href="images/soonhanmat-logo.png">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/mypage.css">
+</head>
+
+<body data-page="mypage">
+  <!-- 4 마이 페이지 (담당: 이준모) -->
+  <main class="app mypage-page">
+
+    <!-- 상단 로고 줄 (오른쪽 위 다크모드 버튼과 겹치지 않게 여백 확보) -->
+    <header class="mypage-header">
+      <a class="logo" href="main.html" aria-label="순한맛 메인으로 이동"><img class="logo-symbol" src="images/soonhanmat-logo.png" alt=""><span class="logo-point">순</span>한맛</a>
+    </header>
+
+    <!-- 페이지 제목 -->
+    <section class="mypage-intro">
+      <h1 class="page-title">마이 페이지</h1>
+      <p class="caption">내 프로필과 공강 시간, 매칭 신청 내역을 관리해요.</p>
+    </section>
+
+    <!-- 1. 내 프로필 요약 -->
+    <section class="profile-card card">
+      <div class="profile-main">
+        <div class="profile-avatar" aria-hidden="true">
+          <i class="fa-solid fa-user"></i>
         </div>
         <div class="profile-info">
           <div class="profile-name-row">
-            <h1 id="displayNickname">순한맛메이트</h1>
-            <span id="displayMajor" class="tag-sub">컴퓨터공학과 · 25학번</span>
+            <h2 class="profile-name" id="profileName">김순대</h2>
+            <button type="button" class="verify-badge-btn" id="openVerifyModalBtn">
+              <span class="badge badge-requested" id="verifyBadge">
+                <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                <span id="verifyBadgeLabel">재학생 인증</span>
+              </span>
+            </button>
           </div>
-          <p id="displayBio" class="bio-text">공강 시간에 같이 점심 드실 학우분 구해요! 매운 거 잘 못 먹는 순한맛 파입니다 🍚</p>
+          <p class="profile-dept" id="profileDept">컴퓨터소프트웨어공학과 · 23학번</p>
+          <p class="profile-bio caption" id="profileBio">공강 시간에 같이 점심 먹을 학우분 찾아요! 매운 거 잘 못 먹는 순한맛 파예요.</p>
         </div>
       </div>
-      <div class="profile-footer">
-        <button id="openProfileModalBtn" type="button" class="btn-tint">
-          <i class="fa-solid fa-pen"></i> 프로필 수정
+
+      <button type="button" class="btn btn-secondary" id="openEditModalBtn">
+        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+        프로필 수정
+      </button>
+    </section>
+
+    <!-- 2. 공강 시간 설정 -->
+    <section class="pref-card card">
+      <div class="pref-header">
+        <h2 class="card-title pref-title">
+          <i class="fa-regular fa-clock pref-icon-primary" aria-hidden="true"></i>
+          공강 시간 설정
+        </h2>
+        <span class="caption" id="freeTimeCount">총 2개</span>
+      </div>
+      <p class="caption">밥약 매칭을 원하는 요일과 시간대를 등록해 주세요.</p>
+
+      <div class="time-form">
+        <div class="time-form-row">
+          <select id="daySelect" class="mypage-input time-day-select" aria-label="요일 선택">
+            <option value="월요일">월요일</option>
+            <option value="화요일">화요일</option>
+            <option value="수요일">수요일</option>
+            <option value="목요일">목요일</option>
+            <option value="금요일">금요일</option>
+          </select>
+          <select id="timeSlotSelect" class="mypage-input time-slot-select" aria-label="시간대 선택">
+            <option value="11:00~12:30 (이른 점심)">11:00~12:30 (이른 점심)</option>
+            <option value="12:00~13:30 (점심)">12:00~13:30 (점심)</option>
+            <option value="13:30~15:00 (늦은 점심)">13:30~15:00 (늦은 점심)</option>
+            <option value="15:00~17:00 (오후)">15:00~17:00 (오후)</option>
+            <option value="17:30~19:00 (저녁)">17:30~19:00 (저녁)</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary time-add-btn" id="addFreeTimeBtn">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          공강 시간 추가
+        </button>
+      </div>
+
+      <div class="time-list" id="freeTimeList"></div>
+    </section>
+
+    <!-- 3. 선호 음식 -->
+    <section class="pref-card card">
+      <div class="pref-header">
+        <h2 class="card-title pref-title">
+          <i class="fa-solid fa-utensils pref-icon-accent" aria-hidden="true"></i>
+          선호 음식
+        </h2>
+        <span class="caption pref-count" id="foodCountLabel">1개 선택됨</span>
+      </div>
+      <div class="chip-group" id="foodChipContainer" role="group" aria-label="선호 음식 선택"></div>
+    </section>
+
+    <!-- 4. 매칭 신청 내역 -->
+    <section class="history-section">
+      <h2 class="section-title">매칭 신청 내역</h2>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <!-- 5. 계정 및 앱 설정 -->
+    <section class="settings-section">
+      <h2 class="section-title">계정 및 앱 설정</h2>
+      <div class="menu-list">
+        <button id="menuDarkModeBtn" type="button" class="menu-item">
+          <span class="menu-item-left">
+            <i class="fa-solid fa-circle-half-stroke menu-item-icon" aria-hidden="true"></i>
+            <span class="menu-item-text">
+              <strong class="menu-item-title">화면 테마 설정</strong>
+              <span class="menu-item-sub" id="menuThemeDesc">현재 라이트 모드 사용 중</span>
+            </span>
+          </span>
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        </button>
+
+        <button type="button" class="menu-item subview-trigger" data-subview="notification">
+          <span class="menu-item-left">
+            <i class="fa-regular fa-bell menu-item-icon" aria-hidden="true"></i>
+            <span class="menu-item-text">
+              <strong class="menu-item-title">알림 설정</strong>
+              <span class="menu-item-sub">매칭 신청 및 안내 알림</span>
+            </span>
+          </span>
+          <i class="fa-solid fa-chevron-right menu-item-chevron" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="menu-item subview-trigger" data-subview="terms">
+          <span class="menu-item-left">
+            <i class="fa-regular fa-file-lines menu-item-icon" aria-hidden="true"></i>
+            <span class="menu-item-text">
+              <strong class="menu-item-title">이용약관 및 처리방침</strong>
+              <span class="menu-item-sub">순한맛 커뮤니티 가이드</span>
+            </span>
+          </span>
+          <i class="fa-solid fa-chevron-right menu-item-chevron" aria-hidden="true"></i>
+        </button>
+
+        <button id="openLogoutModalBtn" type="button" class="menu-item danger">
+          <span class="menu-item-left">
+            <i class="fa-solid fa-arrow-right-from-bracket menu-item-icon" aria-hidden="true"></i>
+            <span class="menu-item-text">
+              <strong class="menu-item-title">로그아웃</strong>
+              <span class="menu-item-sub">로그인 화면으로 돌아가기</span>
+            </span>
+          </span>
+          <i class="fa-solid fa-chevron-right menu-item-chevron" aria-hidden="true"></i>
         </button>
       </div>
     </section>
 
-    <!-- 공강 시간 설정 -->
-    <section class="card">
-      <div class="section-head">
-        <h2><i class="fa-regular fa-clock"></i> 공강 시간 설정</h2>
-        <span id="freeTimeCount" class="text-muted">총 2개 등록됨</span>
-      </div>
-      <p class="section-desc">밥약 매칭을 원하는 요일과 시간대를 등록해 주세요.</p>
-
-      <div class="time-form">
-        <select id="daySelect" class="input">
-          <option value="월요일">월요일</option>
-          <option value="화요일">화요일</option>
-          <option value="수요일">수요일</option>
-          <option value="목요일">목요일</option>
-          <option value="금요일">금요일</option>
-        </select>
-        <select id="timeSlotSelect" class="input flex-1">
-          <option value="11:00 ~ 12:30 (이른 점심)">11:00 ~ 12:30 (이른 점심)</option>
-          <option value="12:00 ~ 13:30 (점심 피크)">12:00 ~ 13:30 (점심 피크)</option>
-          <option value="13:30 ~ 15:00 (늦은 점심)">13:30 ~ 15:00 (늦은 점심)</option>
-          <option value="15:00 ~ 17:00 (오후 카페)">15:00 ~ 17:00 (오후 카페)</option>
-          <option value="17:30 ~ 19:00 (저녁 식사)">17:30 ~ 19:00 (저녁 식사)</option>
-        </select>
-        <button id="addFreeTimeBtn" type="button" class="btn-primary">추가</button>
-      </div>
-      <div id="freeTimeList" class="time-list"></div>
-    </section>
-
-    <!-- 선호 음식 -->
-    <section class="card">
-      <div class="section-head">
-        <h2><i class="fa-solid fa-utensils"></i> 선호 음식 카테고리</h2>
-        <span id="foodCountLabel" class="text-primary">3개 선택됨</span>
-      </div>
-      <p class="section-desc">좋아하는 메뉴를 여러 개 선택할 수 있어요.</p>
-      <div id="foodChipContainer" class="chip-wrap"></div>
-    </section>
-
-    <!-- 계정 및 설정 메뉴 -->
-    <section class="card menu-card">
-      <div class="menu-title">계정 및 앱 설정</div>
-      <ul class="menu-list">
-        <li>
-          <button id="menuDarkModeBtn" type="button" class="menu-item">
-            <div class="menu-left">
-              <span class="menu-icon"><i class="fa-solid fa-circle-half-stroke"></i></span>
-              <div>
-                <strong>화면 테마 설정</strong>
-                <span id="menuThemeDesc">현재 라이트 모드 사용 중</span>
-              </div>
-            </div>
-            <span class="switch-track"><span class="switch-thumb"></span></span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="menu-item subview-trigger" data-subview="notification">
-            <div class="menu-left">
-              <span class="menu-icon"><i class="fa-regular fa-bell"></i></span>
-              <div><strong>알림 설정</strong><span>밥약 신청 및 채팅 푸시 알림</span></div>
-            </div>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="menu-item subview-trigger" data-subview="history">
-            <div class="menu-left">
-              <span class="menu-icon"><i class="fa-solid fa-bowl-food"></i></span>
-              <div><strong>최근 밥약 내역</strong><span>지난 매칭 기록 확인</span></div>
-            </div>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="menu-item subview-trigger" data-subview="terms">
-            <div class="menu-left">
-              <span class="menu-icon"><i class="fa-regular fa-file-lines"></i></span>
-              <div><strong>이용약관 및 처리방침</strong><span>순한맛 커뮤니티 가이드</span></div>
-            </div>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-          </button>
-        </li>
-        <li>
-          <button id="openLogoutModalBtn" type="button" class="menu-item danger">
-            <div class="menu-left">
-              <span class="menu-icon danger-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>
-              <div><strong>로그아웃</strong><span>현재 기기에서 로그아웃</span></div>
-            </div>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-          </button>
-        </li>
-      </ul>
-    </section>
   </main>
 
-  <!-- 하단 탭바 -->
-  <nav class="tabbar">
-    <button type="button" class="tab-btn" data-tab="홈"><i class="fa-solid fa-house"></i><span>홈</span></button>
-    <button type="button" class="tab-btn" data-tab="메이트"><i class="fa-solid fa-user-group"></i><span>메이트</span></button>
-    <button type="button" class="tab-btn" data-tab="채팅"><i class="fa-regular fa-comment-dots"></i><span>채팅</span></button>
-    <button type="button" class="tab-btn active"><i class="fa-solid fa-user"></i><span>마이</span></button>
-  </nav>
-
   <!-- 프로필 수정 모달 -->
-  <div id="profileModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>프로필 수정</h3>
-        <button type="button" class="close-btn" data-close-modal="profileModal"><i class="fa-solid fa-xmark"></i></button>
+  <div class="mypage-modal-backdrop" id="editModal" hidden>
+    <div class="mypage-modal-sheet card" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-header">
+        <h2 class="card-title" id="editModalTitle">프로필 수정</h2>
+        <button type="button" class="modal-close-btn" id="closeEditModalBtn" aria-label="닫기">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
       </div>
+
       <form id="profileEditForm" class="modal-form">
-        <label>닉네임<input id="inputNickname" class="input" type="text" maxlength="12" required /></label>
+        <div class="form-group">
+          <label class="form-label" for="inputNickname">닉네임</label>
+          <input class="mypage-input" type="text" id="inputNickname" maxlength="12" required>
+        </div>
+
         <div class="form-row">
-          <label class="flex-1">학과<input id="inputDept" class="input" type="text" maxlength="20" placeholder="예: 컴퓨터공학과" /></label>
-          <label class="student-id-label">학번
-            <select id="inputStudentId" class="input">
+          <div class="form-group flex-1">
+            <label class="form-label" for="inputDept">학과</label>
+            <input class="mypage-input" type="text" id="inputDept" maxlength="20" placeholder="예: 컴퓨터소프트웨어공학과">
+          </div>
+          <div class="form-group student-id-group">
+            <label class="form-label" for="inputStudentId">학번</label>
+            <select class="mypage-input" id="inputStudentId">
               <option value="15학번">15학번</option>
               <option value="16학번">16학번</option>
               <option value="17학번">17학번</option>
@@ -179,57 +197,89 @@
               <option value="26학번">26학번</option>
               <option value="27학번">27학번</option>
             </select>
-          </label>
+          </div>
         </div>
-        <label>한 줄 소개
-          <textarea id="inputBio" class="input" rows="3" maxlength="80"></textarea>
-          <span class="char-count"><span id="bioCharCount">0</span>/80자</span>
-        </label>
-        <div class="modal-actions">
-          <button type="button" class="btn-sub flex-1" data-close-modal="profileModal">취소</button>
-          <button type="submit" class="btn-primary flex-1">저장하기</button>
+
+        <div class="form-group">
+          <label class="form-label" for="inputBio">한 줄 소개</label>
+          <textarea class="mypage-input" id="inputBio" rows="3" maxlength="80"></textarea>
+          <span class="char-count caption"><span id="bioCharCount">0</span>/80자</span>
         </div>
+
+        <button type="submit" class="btn btn-primary">저장하기</button>
       </form>
     </div>
   </div>
 
-  <!-- 부가 메뉴 모달 (알림/내역/약관) -->
-  <div id="subViewModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="subViewTitle">부가 화면</h3>
-        <button type="button" class="close-btn" data-close-modal="subViewModal"><i class="fa-solid fa-xmark"></i></button>
+  <!-- 재학생 인증 모달 -->
+  <div class="mypage-modal-backdrop" id="verifyModal" hidden>
+    <div class="mypage-modal-sheet card" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle">
+      <div class="modal-header">
+        <h2 class="card-title" id="verifyModalTitle">재학생 인증</h2>
+        <button type="button" class="modal-close-btn" id="closeVerifyModalBtn" aria-label="닫기">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
       </div>
-      <div id="subViewBody" class="modal-body"></div>
-      <button type="button" class="btn-primary full" data-close-modal="subViewModal">확인</button>
+
+      <div id="verifyStepForm" class="verify-step">
+        <p class="caption">순천향대학교 이메일(@sch.ac.kr)을 입력하면 재학생 인증을 진행할 수 있어요.</p>
+        <form id="verifyEmailForm" class="verify-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="inputSchoolEmail">학교 이메일</label>
+            <input class="mypage-input" type="email" id="inputSchoolEmail" placeholder="example@sch.ac.kr" required>
+            <p class="verify-error caption" id="verifyErrorMsg" role="alert" hidden></p>
+          </div>
+          <button type="submit" class="btn btn-primary">확인</button>
+        </form>
+      </div>
+
+      <div id="verifyStepDone" class="verify-step verify-done" hidden>
+        <div class="verify-done-icon" aria-hidden="true">
+          <i class="fa-regular fa-circle-check"></i>
+        </div>
+        <h3 class="card-title">재학생 인증이 완료됐어요!</h3>
+        <p class="caption" id="verifyDoneEmail"></p>
+        <button type="button" class="btn btn-primary" id="confirmVerifyDoneBtn">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 부가 메뉴 모달 (알림 / 약관) -->
+  <div class="mypage-modal-backdrop" id="subViewModal" hidden>
+    <div class="mypage-modal-sheet card" role="dialog" aria-modal="true" aria-labelledby="subViewTitle">
+      <div class="modal-header">
+        <h2 class="card-title" id="subViewTitle">부가 화면</h2>
+        <button type="button" class="modal-close-btn" id="closeSubViewModalBtn" aria-label="닫기">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="subViewBody" class="subview-body"></div>
+      <button type="button" class="btn btn-primary" id="confirmSubViewBtn">확인</button>
     </div>
   </div>
 
   <!-- 로그아웃 확인 모달 -->
-  <div id="logoutModal" class="modal-backdrop">
-    <div class="modal text-center">
-      <div class="danger-circle"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
-      <h3>정말 로그아웃 하시겠어요?</h3>
-      <p class="section-desc">로그아웃하면 다시 로그인해야 밥약 매칭을 이용할 수 있습니다.</p>
-      <div class="modal-actions">
-        <button type="button" class="btn-sub flex-1" data-close-modal="logoutModal">취소</button>
-        <button id="confirmLogoutBtn" type="button" class="btn-danger flex-1">로그아웃</button>
+  <div class="mypage-modal-backdrop" id="logoutModal" hidden>
+    <div class="mypage-modal-sheet card" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle">
+      <div class="modal-header">
+        <h2 class="card-title" id="logoutModalTitle">로그아웃</h2>
+        <button type="button" class="modal-close-btn" id="closeLogoutModalBtn" aria-label="닫기">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p class="caption modal-desc">로그아웃하고 로그인 화면으로 돌아갈까요?</p>
+      <div class="modal-actions-row">
+        <button type="button" class="btn btn-neutral" id="cancelLogoutBtn">취소</button>
+        <button type="button" class="btn btn-primary" id="confirmLogoutBtn">로그아웃</button>
       </div>
     </div>
   </div>
 
-  <!-- 로그아웃 완료 화면 -->
-  <div id="loggedOutScreen" class="overlay-screen">
-    <div class="modal text-center">
-      <div class="check-circle"><i class="fa-solid fa-check"></i></div>
-      <h2>로그아웃 되었습니다</h2>
-      <p class="section-desc">오늘도 맛있는 한 끼 되세요!</p>
-      <button id="reloginBtn" type="button" class="btn-primary full">다시 로그인하기</button>
-    </div>
-  </div>
+  <div id="toast" class="mypage-toast" role="status" aria-live="polite"></div>
 
-  <div id="toast" class="toast">저장되었습니다.</div>
-
-  <script src="mypage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/mypage.js"></script>
 </body>
+
 </html>
